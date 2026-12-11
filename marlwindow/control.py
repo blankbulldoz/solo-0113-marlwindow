@@ -11,3 +11,9 @@ def change(service, action, body):
         raise Problem(400, 'invalid_change', '变更条件或正文无效')
     service.readlog.append('activation', edition=result['edition'], outcome=action)
     return result
+
+
+def change_dictionary(service, action, body):
+    if body.keys() != {'digest'}:
+        raise Problem(400, 'invalid_digest', '需提交字典摘要 digest')
+    return service.change_dictionary(action, body['digest'])

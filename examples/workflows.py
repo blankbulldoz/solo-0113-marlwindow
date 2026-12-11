@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from hashlib import sha256
 import json
+from math import ceil
 from pathlib import Path
 import socket
 import subprocess
@@ -166,7 +167,8 @@ def disconnect(client):
 
 def web(client):
     for path, content in {'/': '页清单', '/desk.css': 'workbench', '/desk.js': 'setupShelves',
-                          '/api.js': 'fetch', '/shelves.js': 'SHA-256', '/profiles.js': 'setupProfile',
+                          '/api.js': 'fetch', '/dictionaries.js': 'setupDictionaries',
+                          '/shelves.js': 'SHA-256', '/profiles.js': 'setupProfile',
                           '/telemetry.js': 'renderEvents'}.items():
         code, _, body, _ = client.call(path)
         assert code == 200 and content in body.decode()
@@ -176,11 +178,76 @@ def web(client):
     changed = client.profile(resident_bytes=65536)
     assert changed['edition'] == state['gate']['edition'] + 1
     assert client.data('/api/state')['resident']['budget'] == 65536
-    return {'assets': 7, 'missing': 404, 'edition': changed['edition']}
+    return {'assets': 8, 'missing': 404, 'edition': changed['edition']}
+
+
+def dictionary_shift(client):
+    shelves = {name: {page['number']: page for page in client.data(f'/api/shelves/{name}')['pages']}
+               for name in ('mosaic', 'ribbon')}
+    digest = shelves['mosaic'][2]['dictionary']
+    assert digest and shelves['ribbon'][0]['dictionary'] == digest
+    associated = [('mosaic', 2)] + sorted(('ribbon', n) for n, page in shelves['ribbon'].items()
+                                          if page['dictionary'] == digest)
+    others = sorted(('mosaic', n) for n, page in shelves['mosaic'].items() if page['dictionary'] != digest)
+    others += [next(('ribbon', n) for n, page in shelves['ribbon'].items() if page['dictionary'] is None),
+               ('kiln', 0)]
+    assert len(associated) == 5 and len(others) == 6
+    known = client.data('/api/dictionaries')
+    assert {item['digest'] for item in known} == {digest, shelves['mosaic'][0]['dictionary']}
+    gate = client.data('/api/state')['gate']
+    client.data('/api/profile/publish', {'expected': gate['edition'],
+                                         'profile': {**gate['profile'], 'workers': 6, 'read_gap_ms': 140}})
+    instance = client.data('/api/state')['process']['instance']
+    warm = client.page('mosaic', 2)
+    hot = client.page('mosaic', 2)
+    assert (warm['status'], hot['status'], hot['residency']) == (200, 200, 'hit')
+    assert warm['digest'] == hot['digest'] == shelves['mosaic'][2]['sha256']
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        in_flight = pool.submit(client.page, 'ribbon', 0)
+        client.observe(lambda state: any(item['digest'] == digest and item['active']
+                                         for item in state['dictionaries']))
+        withdrawn = client.data('/api/dictionaries/withdraw', {'digest': digest})
+        assert withdrawn['withdrawn'] and withdrawn['active'] == 1 and not withdrawn['drained']
+        blocked = [client.page(*item) for item in associated] + [client.page('mosaic', 2, '0-31')]
+        assert [item['status'] for item in blocked] == [423] * 6
+        midway = client.data(f'/api/dictionaries/{digest}')
+        assert midway['withdrawn'] and midway['active'] == 1 and not midway['drained']
+        landed = in_flight.result()
+    assert landed['status'] == 200 and landed['digest'] == shelves['ribbon'][0]['sha256']
+    drained = client.data(f'/api/dictionaries/{digest}')
+    assert drained['withdrawn'] and drained['drained'] and drained['active'] == 0
+    samples = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for _ in range(2):
+            batch = list(pool.map(lambda item: client.page(*item), others))
+            assert all(item['status'] == 200 for item in batch)
+            samples.extend(item['ms'] for item in batch)
+    samples.sort()
+    p95 = samples[ceil(len(samples) * .95) - 1]
+    assert p95 <= 250, samples
+    assert client.data('/api/dictionaries/withdraw', {'digest': digest}, status=409)['error'] == 'already_withdrawn'
+    missing = '0' * 64
+    assert client.data('/api/dictionaries/withdraw', {'digest': missing}, status=404)['error'] == 'unknown_dictionary'
+    assert client.data('/api/dictionaries/reopen', {'digest': missing}, status=404)['error'] == 'unknown_dictionary'
+    assert client.data('/api/dictionaries/withdraw', {'digest': 'short'}, status=400)['error'] == 'invalid_digest'
+    assert client.data(f'/api/dictionaries/{missing}', status=404)['error'] == 'unknown_dictionary'
+    reopened = client.data('/api/dictionaries/reopen', {'digest': digest})
+    assert not reopened['withdrawn'] and reopened['drained']
+    assert client.data('/api/dictionaries/reopen', {'digest': digest}, status=409)['error'] == 'not_withdrawn'
+    for name, number in associated:
+        item = client.page(name, number)
+        assert item['status'] == 200 and item['digest'] == shelves[name][number]['sha256']
+    final = client.data('/api/state')
+    assert final['process']['instance'] == instance
+    assert final['totals']['dictionary_withdrawn'] == 6
+    assert final['totals']['withdraw'] == final['totals']['reopen'] == 1
+    return {'digest': digest[:12], 'associated_pages': len(associated), 'blocked': 6,
+            'landed_ms': landed['ms'], 'other_pages_p95_ms': p95, 'same_instance': True}
 
 
 WORKFLOWS = {'catalog': catalog, 'checked-page': checked_page, 'range': range_read, 'residency': residency,
              'queue': queue, 'publish-live': publish_live, 'restore-live': restore_live,
+             'dictionary-shift': dictionary_shift,
              'observations': observations, 'damaged-media': media, 'disconnect': disconnect, 'web': web}
 
 
