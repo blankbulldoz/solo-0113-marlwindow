@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "language": "Python + HTML",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "run_command": "python3 -m marlwindow --archive .marlwindow/archive",
+  "build_command": "python3 -m compileall -q marlwindow examples",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "catalog",
+      "command": "python3 -m examples.workflows catalog"
+    },
+    {
+      "workflow_id": "checked-page",
+      "command": "python3 -m examples.workflows checked-page"
+    },
+    {
+      "workflow_id": "range",
+      "command": "python3 -m examples.workflows range"
+    },
+    {
+      "workflow_id": "residency",
+      "command": "python3 -m examples.workflows residency"
+    },
+    {
+      "workflow_id": "queue",
+      "command": "python3 -m examples.workflows queue"
+    },
+    {
+      "workflow_id": "publish-live",
+      "command": "python3 -m examples.workflows publish-live"
+    },
+    {
+      "workflow_id": "restore-live",
+      "command": "python3 -m examples.workflows restore-live"
+    },
+    {
+      "workflow_id": "observations",
+      "command": "python3 -m examples.workflows observations"
+    },
+    {
+      "workflow_id": "damaged-media",
+      "command": "python3 -m examples.workflows damaged-media"
+    },
+    {
+      "workflow_id": "disconnect",
+      "command": "python3 -m examples.workflows disconnect"
+    },
+    {
+      "workflow_id": "web",
+      "command": "python3 -m examples.workflows web"
+    }
+  ]
+}

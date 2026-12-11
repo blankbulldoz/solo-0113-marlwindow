@@ -1,0 +1,2690 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "运行态黑盒剖析与原地热修",
+  "supported_task_types": [
+    "功能开发",
+    "代码重构",
+    "功能优化",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断",
+    "部署运维",
+    "泛Agent需求"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "清单字节、字典依赖、缓存和准入供组合全新服务操作。",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/service.py",
+        "marlwindow/gate.py",
+        "marlwindow/resident.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "11 条公开生产工作流复演通过，尚未确认有困难级公开契约违例。",
+      "source_anchors": [
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "还原计算与连接终结可按已观察的职责语义建立稳定接口，当前题库余位优先独立的验收和配置交付。",
+      "source_anchors": [
+        "marlwindow/service.py",
+        "marlwindow/delivery.py",
+        "marlwindow/readlog.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "驻留淘汰、接纳等待和操作发布都已有可复测的行为。",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/gate.py",
+        "marlwindow/editions.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "真实页编码和容器入口已核对，当前未选定经兼容验证的新版依赖或目标编码。",
+      "source_anchors": [
+        "marlwindow/expand.py",
+        "marlwindow/index.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "通过公开回执、慢客户端和进程指标可区分完读、未完成和资源复用。",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/process.py",
+        "marlwindow/server.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "岗位交接已有代次、运行读数及介质状态，交接文档方向和本批运行证据存在交集。",
+      "source_anchors": [
+        "marlwindow/control.py",
+        "marlwindow/process.py",
+        "marlwindow/archive.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "可实测解析工作量和在途响应的独立生命周期，分析槽留给直接影响当班调档的诊断。",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/delivery.py",
+        "marlwindow/process.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "应用请求阶段、Linux 进程指标和客户端实际收齐三方可以互证。",
+      "source_anchors": [
+        "marlwindow/process.py",
+        "marlwindow/service.py",
+        "marlwindow/readlog.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "容器进程、条件发布、配置冲突与在线复读形成实际运维边界。",
+      "source_anchors": [
+        "marlwindow/control.py",
+        "marlwindow/editions.py",
+        "marlwindow/process.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "supported",
+      "reason": "可用归档清单和现场读数核对多端交接证据，当前没有选入与诊断及质量项足够独立的题。",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/readlog.py",
+        "marlwindow/process.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "质量保障": 15,
+      "问题排查与诊断": 15,
+      "部署运维": 15
+    },
+    "planned_output_types": [
+      "功能开发",
+      "功能优化",
+      "质量保障",
+      "问题排查与诊断",
+      "部署运维"
+    ],
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "shelf",
+      "label": "备份卷",
+      "relations": [
+        "包含有逻辑偏移的页"
+      ],
+      "invariants": [
+        "空洞没有字节"
+      ]
+    },
+    {
+      "id": "page",
+      "label": "归档页",
+      "relations": [
+        "属于某卷，可能引用字典"
+      ],
+      "invariants": [
+        "大小、偏移和摘要固定"
+      ]
+    },
+    {
+      "id": "dictionary",
+      "label": "恢复字典",
+      "relations": [
+        "由一组页面引用"
+      ],
+      "invariants": [
+        "以 SHA-256 指认字节"
+      ]
+    },
+    {
+      "id": "ticket",
+      "label": "还原请求",
+      "relations": [
+        "引用页并由名额接纳"
+      ],
+      "invariants": [
+        "同次入场代次固定"
+      ]
+    },
+    {
+      "id": "edition",
+      "label": "生效代次",
+      "relations": [
+        "持有设定及有界历史"
+      ],
+      "invariants": [
+        "更新和复原均递增"
+      ]
+    },
+    {
+      "id": "cache-entry",
+      "label": "驻留正文",
+      "relations": [
+        "由合格页和当前驻留额度约束"
+      ],
+      "invariants": [
+        "只保留验证完成的页"
+      ]
+    },
+    {
+      "id": "transfer",
+      "label": "发送连接",
+      "relations": [
+        "持有一次成功的明文结果"
+      ],
+      "invariants": [
+        "完整发送和中止独立记录"
+      ]
+    },
+    {
+      "id": "event",
+      "label": "阶段事件",
+      "relations": [
+        "引用读号或代次"
+      ],
+      "invariants": [
+        "保留最近 256 条"
+      ]
+    },
+    {
+      "id": "instance",
+      "label": "运行实例",
+      "relations": [
+        "拥有请求与资源观测"
+      ],
+      "invariants": [
+        "代次发布不变更实例身份"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "ticket",
+      "states": [
+        "等待",
+        "入场",
+        "完成",
+        "拒绝"
+      ],
+      "transitions": [
+        "等待→入场",
+        "等待→拒绝",
+        "入场→完成"
+      ],
+      "invariants": [
+        "释放与占用成对"
+      ]
+    },
+    {
+      "subject": "cache-entry",
+      "states": [
+        "未驻留",
+        "驻留",
+        "淘汰"
+      ],
+      "transitions": [
+        "未驻留→驻留",
+        "驻留→淘汰",
+        "淘汰→驻留"
+      ],
+      "invariants": [
+        "受当前字节额度约束"
+      ]
+    },
+    {
+      "subject": "edition",
+      "states": [
+        "当前",
+        "可复原",
+        "过期"
+      ],
+      "transitions": [
+        "当前→可复原",
+        "可复原→过期"
+      ],
+      "invariants": [
+        "复原产生新的代次"
+      ]
+    },
+    {
+      "subject": "transfer",
+      "states": [
+        "已核验待发送",
+        "写入连接",
+        "中止"
+      ],
+      "transitions": [
+        "已核验待发送→写入连接",
+        "已核验待发送→中止"
+      ],
+      "invariants": [
+        "终态二选一"
+      ]
+    },
+    {
+      "subject": "page",
+      "states": [
+        "清单已记录",
+        "核验成功",
+        "核验失败"
+      ],
+      "transitions": [
+        "清单已记录→核验成功",
+        "清单已记录→核验失败"
+      ],
+      "invariants": [
+        "冷读取必须单次重新验证"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "capacity",
+      "occupied_by": [
+        "resize"
+      ],
+      "available": true
+    },
+    {
+      "family": "concurrency",
+      "occupied_by": [
+        "admit",
+        "conflict"
+      ],
+      "available": true
+    },
+    {
+      "family": "error_propagation",
+      "occupied_by": [
+        "integrity",
+        "media"
+      ],
+      "available": true
+    },
+    {
+      "family": "lineage",
+      "occupied_by": [
+        "dictionary",
+        "physical"
+      ],
+      "available": true
+    },
+    {
+      "family": "policy_rules",
+      "occupied_by": [
+        "interval"
+      ],
+      "available": true
+    },
+    {
+      "family": "recovery_rollback",
+      "occupied_by": [
+        "restore"
+      ],
+      "available": true
+    },
+    {
+      "family": "resource_lifecycle",
+      "occupied_by": [
+        "hot",
+        "delivery"
+      ],
+      "available": true
+    },
+    {
+      "family": "snapshot_consistency",
+      "occupied_by": [
+        "logical",
+        "proc"
+      ],
+      "available": true
+    },
+    {
+      "family": "time_semantics",
+      "occupied_by": [
+        "wait"
+      ],
+      "available": true
+    },
+    {
+      "family": "versioning_audit",
+      "occupied_by": [
+        "edition",
+        "events"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "logical",
+      "anchor": "快照卷",
+      "entry": "GET /api/shelves/{shelf}",
+      "distinct_outcome": "宣告 16 KiB 间隙",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "dictionary",
+      "anchor": "恢复字典",
+      "entry": "GET /api/shelves/{shelf}",
+      "distinct_outcome": "清单区分两套字典",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "integrity",
+      "anchor": "整页正文",
+      "entry": "GET /api/pages/{shelf}/{page}",
+      "distinct_outcome": "实收摘要等于清单",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "physical",
+      "anchor": "压缩片",
+      "entry": "GET /api/pages/{shelf}/{page}",
+      "distinct_outcome": "原样和压缩片返回同一明文契约",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "interval",
+      "anchor": "页内字节",
+      "entry": "GET /api/pages/mosaic/1 + Range",
+      "distinct_outcome": "边界请求返回最后一个字节",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "hot",
+      "anchor": "驻留页",
+      "entry": "POST /api/profile/publish + GET /api/pages/mosaic/0",
+      "distinct_outcome": "后续请求报告命中",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "resize",
+      "anchor": "驻留额度",
+      "entry": "POST /api/profile/publish + GET /api/pages/mosaic/0",
+      "distinct_outcome": "缩容后驻留降到指定额度",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "wait",
+      "anchor": "还原读",
+      "entry": "GET /api/pages/kiln/0..2",
+      "distinct_outcome": "等待到期与即时拒绝分开",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "admit",
+      "anchor": "还原名额",
+      "entry": "GET /api/pages/kiln/0..2",
+      "distinct_outcome": "名额溢出时唯一入场者完成",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "edition",
+      "anchor": "生效代次",
+      "entry": "POST /api/profile/publish",
+      "distinct_outcome": "同一进程的两张响应代次不同",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "conflict",
+      "anchor": "期望代次",
+      "entry": "POST /api/profile/publish",
+      "distinct_outcome": "陈旧提交收到 409",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "restore",
+      "anchor": "历史策略",
+      "entry": "POST /api/profile/restore",
+      "distinct_outcome": "旧值重新生效且新代次可见",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "media",
+      "anchor": "受损页",
+      "entry": "GET /api/pages/ribbon/{page}",
+      "distinct_outcome": "损页拒绝且邻页可取",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "delivery",
+      "anchor": "发出连接",
+      "entry": "GET /api/pages/ribbon/0",
+      "distinct_outcome": "发送中断并可再读",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "events",
+      "anchor": "请求读号",
+      "entry": "GET /api/events + GET /api/state",
+      "distinct_outcome": "客户端读号能与两个事件连通",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "proc",
+      "anchor": "运行实例",
+      "entry": "GET /api/events + GET /api/state",
+      "distinct_outcome": "Linux 下实际读操作、线程与 RSS 可见",
+      "mechanism": "snapshot_consistency"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "catalog",
+      "description": "实存地址和声明物理片分离",
+      "observable_failure": "跳号被误当作连续字节"
+    },
+    {
+      "workflow_id": "checked-page",
+      "description": "页可能原样、普通压缩或依赖字典",
+      "observable_failure": "未经校验的正文出现在恢复客户端"
+    },
+    {
+      "workflow_id": "range",
+      "description": "范围越小也必须核对整页",
+      "observable_failure": "末字节有重复或遗漏"
+    },
+    {
+      "workflow_id": "residency",
+      "description": "在途字节与已驻留额度独立",
+      "observable_failure": "在缩容后仍出现被淘汰页的旧命中"
+    },
+    {
+      "workflow_id": "queue",
+      "description": "主动限载不能改变已入场字节",
+      "observable_failure": "限额请求无界等待或压住旧读取"
+    },
+    {
+      "workflow_id": "publish-live",
+      "description": "已入场保护与新设定生效需要明确边界",
+      "observable_failure": "老读取错误延期或混用新设定"
+    },
+    {
+      "workflow_id": "restore-live",
+      "description": "复原设置同时保持代次单调",
+      "observable_failure": "复原后旧观察者可误以为代次未变化"
+    },
+    {
+      "workflow_id": "observations",
+      "description": "应用写入与客户端实际交付有独立证据",
+      "observable_failure": "短读被计入客户端恢复完成"
+    },
+    {
+      "workflow_id": "damaged-media",
+      "description": "局部坏片不可进入驻留污染其他页",
+      "observable_failure": "后续读取重复取得未验证字节"
+    },
+    {
+      "workflow_id": "disconnect",
+      "description": "连接生命周期独立于恢复名额",
+      "observable_failure": "中止发送占住资源或记为成功"
+    },
+    {
+      "workflow_id": "web",
+      "description": "刷新轮询可能与手动编辑重合",
+      "observable_failure": "陈旧发布覆盖已改变的服务设定"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "0-logical",
+      "task_type": "功能开发",
+      "capability_family": "snapshot_consistency",
+      "subject": "快照卷",
+      "state": "清单就绪",
+      "invariant": "逻辑范围保留空洞",
+      "observable": "宣告 16 KiB 间隙",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/index.py",
+        "marlwindow/archive.py",
+        "marlwindow/model.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/index.py",
+          "marlwindow/archive.py",
+          "marlwindow/model.py"
+        ],
+        "functions": [
+          "load_shelves"
+        ]
+      },
+      "extension_seam_id": "logical"
+    },
+    {
+      "id": "0-dictionary",
+      "task_type": "功能开发",
+      "capability_family": "lineage",
+      "subject": "恢复字典",
+      "state": "归档已加载",
+      "invariant": "准确身份由内容决定",
+      "observable": "清单区分两套字典",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/dictionaries.py",
+        "marlwindow/archive.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/dictionaries.py",
+          "marlwindow/archive.py"
+        ],
+        "functions": [
+          "load_dictionaries"
+        ]
+      },
+      "extension_seam_id": "dictionary"
+    },
+    {
+      "id": "0-integrity",
+      "task_type": "功能开发",
+      "capability_family": "error_propagation",
+      "subject": "整页正文",
+      "state": "冷取数",
+      "invariant": "长度和摘要同时成立",
+      "observable": "实收摘要等于清单",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      },
+      "extension_seam_id": "integrity"
+    },
+    {
+      "id": "0-physical",
+      "task_type": "功能开发",
+      "capability_family": "lineage",
+      "subject": "压缩片",
+      "state": "按清单读取",
+      "invariant": "只用该页物理区间",
+      "observable": "原样和压缩片返回同一明文契约",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/index.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/index.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      },
+      "extension_seam_id": "physical"
+    },
+    {
+      "id": "0-interval",
+      "task_type": "功能开发",
+      "capability_family": "policy_rules",
+      "subject": "页内字节",
+      "state": "区间请求",
+      "invariant": "末字节包含在响应",
+      "observable": "边界请求返回最后一个字节",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marlwindow/slices.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "range"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/slices.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "window"
+        ]
+      },
+      "extension_seam_id": "interval"
+    },
+    {
+      "id": "0-hot",
+      "task_type": "功能开发",
+      "capability_family": "resource_lifecycle",
+      "subject": "驻留页",
+      "state": "热读",
+      "invariant": "正文保持不可变",
+      "observable": "后续请求报告命中",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "get"
+        ]
+      },
+      "extension_seam_id": "hot"
+    },
+    {
+      "id": "0-resize",
+      "task_type": "功能开发",
+      "capability_family": "capacity",
+      "subject": "驻留额度",
+      "state": "进程中缩小",
+      "invariant": "驻留字节不能越过上限",
+      "observable": "缩容后驻留降到指定额度",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/gate.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/gate.py"
+        ],
+        "functions": [
+          "resize"
+        ]
+      },
+      "extension_seam_id": "resize"
+    },
+    {
+      "id": "0-wait",
+      "task_type": "功能开发",
+      "capability_family": "time_semantics",
+      "subject": "还原读",
+      "state": "排队",
+      "invariant": "期限与入队时间绑定",
+      "observable": "等待到期与即时拒绝分开",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "_enter"
+        ]
+      },
+      "extension_seam_id": "wait"
+    },
+    {
+      "id": "0-admit",
+      "task_type": "功能开发",
+      "capability_family": "concurrency",
+      "subject": "还原名额",
+      "state": "拥塞",
+      "invariant": "入场及退出成对",
+      "observable": "名额溢出时唯一入场者完成",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      },
+      "extension_seam_id": "admit"
+    },
+    {
+      "id": "0-edition",
+      "task_type": "功能开发",
+      "capability_family": "versioning_audit",
+      "subject": "生效代次",
+      "state": "连续流量期间发布",
+      "invariant": "在途保留入场设定",
+      "observable": "同一进程的两张响应代次不同",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      },
+      "extension_seam_id": "edition"
+    },
+    {
+      "id": "0-conflict",
+      "task_type": "功能开发",
+      "capability_family": "concurrency",
+      "subject": "期望代次",
+      "state": "并行控制提交",
+      "invariant": "旧代次不能覆盖当前设置",
+      "observable": "陈旧提交收到 409",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      },
+      "extension_seam_id": "conflict"
+    },
+    {
+      "id": "0-restore",
+      "task_type": "功能开发",
+      "capability_family": "recovery_rollback",
+      "subject": "历史策略",
+      "state": "人工复原",
+      "invariant": "代次继续单调",
+      "observable": "旧值重新生效且新代次可见",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "restore-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      },
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "0-media",
+      "task_type": "功能开发",
+      "capability_family": "error_propagation",
+      "subject": "受损页",
+      "state": "校验失败",
+      "invariant": "失配字节不能发布",
+      "observable": "损页拒绝且邻页可取",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "damaged-media"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      },
+      "extension_seam_id": "media"
+    },
+    {
+      "id": "0-delivery",
+      "task_type": "功能开发",
+      "capability_family": "resource_lifecycle",
+      "subject": "发出连接",
+      "state": "读端提前断开",
+      "invariant": "发送中断不作发送成功",
+      "observable": "发送中断并可再读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/server.py"
+      ],
+      "workflow_ids": [
+        "disconnect"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/delivery.py",
+          "marlwindow/server.py"
+        ],
+        "functions": [
+          "send_page"
+        ]
+      },
+      "extension_seam_id": "delivery"
+    },
+    {
+      "id": "0-events",
+      "task_type": "功能开发",
+      "capability_family": "versioning_audit",
+      "subject": "请求读号",
+      "state": "最近阶段",
+      "invariant": "准备与发送独立记录",
+      "observable": "客户端读号能与两个事件连通",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/readlog.py",
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/readlog.py",
+          "marlwindow/service.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "extension_seam_id": "events"
+    },
+    {
+      "id": "3-logical",
+      "task_type": "功能优化",
+      "capability_family": "snapshot_consistency",
+      "subject": "快照卷",
+      "state": "清单就绪",
+      "invariant": "逻辑范围保留空洞",
+      "observable": "宣告 16 KiB 间隙",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/index.py",
+        "marlwindow/archive.py",
+        "marlwindow/model.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/index.py",
+          "marlwindow/archive.py",
+          "marlwindow/model.py"
+        ],
+        "functions": [
+          "load_shelves"
+        ]
+      }
+    },
+    {
+      "id": "3-dictionary",
+      "task_type": "功能优化",
+      "capability_family": "lineage",
+      "subject": "恢复字典",
+      "state": "归档已加载",
+      "invariant": "准确身份由内容决定",
+      "observable": "清单区分两套字典",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/dictionaries.py",
+        "marlwindow/archive.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/dictionaries.py",
+          "marlwindow/archive.py"
+        ],
+        "functions": [
+          "load_dictionaries"
+        ]
+      }
+    },
+    {
+      "id": "3-integrity",
+      "task_type": "功能优化",
+      "capability_family": "error_propagation",
+      "subject": "整页正文",
+      "state": "冷取数",
+      "invariant": "长度和摘要同时成立",
+      "observable": "实收摘要等于清单",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "3-physical",
+      "task_type": "功能优化",
+      "capability_family": "lineage",
+      "subject": "压缩片",
+      "state": "按清单读取",
+      "invariant": "只用该页物理区间",
+      "observable": "原样和压缩片返回同一明文契约",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/index.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/index.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      }
+    },
+    {
+      "id": "3-interval",
+      "task_type": "功能优化",
+      "capability_family": "policy_rules",
+      "subject": "页内字节",
+      "state": "区间请求",
+      "invariant": "末字节包含在响应",
+      "observable": "边界请求返回最后一个字节",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marlwindow/slices.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "range"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/slices.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "window"
+        ]
+      }
+    },
+    {
+      "id": "3-hot",
+      "task_type": "功能优化",
+      "capability_family": "resource_lifecycle",
+      "subject": "驻留页",
+      "state": "热读",
+      "invariant": "正文保持不可变",
+      "observable": "后续请求报告命中",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "get"
+        ]
+      }
+    },
+    {
+      "id": "3-resize",
+      "task_type": "功能优化",
+      "capability_family": "capacity",
+      "subject": "驻留额度",
+      "state": "进程中缩小",
+      "invariant": "驻留字节不能越过上限",
+      "observable": "缩容后驻留降到指定额度",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/gate.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/gate.py"
+        ],
+        "functions": [
+          "resize"
+        ]
+      }
+    },
+    {
+      "id": "3-wait",
+      "task_type": "功能优化",
+      "capability_family": "time_semantics",
+      "subject": "还原读",
+      "state": "排队",
+      "invariant": "期限与入队时间绑定",
+      "observable": "等待到期与即时拒绝分开",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "_enter"
+        ]
+      }
+    },
+    {
+      "id": "3-admit",
+      "task_type": "功能优化",
+      "capability_family": "concurrency",
+      "subject": "还原名额",
+      "state": "拥塞",
+      "invariant": "入场及退出成对",
+      "observable": "名额溢出时唯一入场者完成",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "3-edition",
+      "task_type": "功能优化",
+      "capability_family": "versioning_audit",
+      "subject": "生效代次",
+      "state": "连续流量期间发布",
+      "invariant": "在途保留入场设定",
+      "observable": "同一进程的两张响应代次不同",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "3-conflict",
+      "task_type": "功能优化",
+      "capability_family": "concurrency",
+      "subject": "期望代次",
+      "state": "并行控制提交",
+      "invariant": "旧代次不能覆盖当前设置",
+      "observable": "陈旧提交收到 409",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "3-restore",
+      "task_type": "功能优化",
+      "capability_family": "recovery_rollback",
+      "subject": "历史策略",
+      "state": "人工复原",
+      "invariant": "代次继续单调",
+      "observable": "旧值重新生效且新代次可见",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "restore-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "3-media",
+      "task_type": "功能优化",
+      "capability_family": "error_propagation",
+      "subject": "受损页",
+      "state": "校验失败",
+      "invariant": "失配字节不能发布",
+      "observable": "损页拒绝且邻页可取",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "damaged-media"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "3-delivery",
+      "task_type": "功能优化",
+      "capability_family": "resource_lifecycle",
+      "subject": "发出连接",
+      "state": "读端提前断开",
+      "invariant": "发送中断不作发送成功",
+      "observable": "发送中断并可再读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/server.py"
+      ],
+      "workflow_ids": [
+        "disconnect"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/delivery.py",
+          "marlwindow/server.py"
+        ],
+        "functions": [
+          "send_page"
+        ]
+      }
+    },
+    {
+      "id": "3-events",
+      "task_type": "功能优化",
+      "capability_family": "versioning_audit",
+      "subject": "请求读号",
+      "state": "最近阶段",
+      "invariant": "准备与发送独立记录",
+      "observable": "客户端读号能与两个事件连通",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/readlog.py",
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/readlog.py",
+          "marlwindow/service.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      }
+    },
+    {
+      "id": "5-dictionary",
+      "task_type": "质量保障",
+      "capability_family": "lineage",
+      "subject": "恢复字典",
+      "state": "归档已加载",
+      "invariant": "准确身份由内容决定",
+      "observable": "清单区分两套字典",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/dictionaries.py",
+        "marlwindow/archive.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/dictionaries.py",
+          "marlwindow/archive.py"
+        ],
+        "functions": [
+          "load_dictionaries"
+        ]
+      }
+    },
+    {
+      "id": "5-integrity",
+      "task_type": "质量保障",
+      "capability_family": "error_propagation",
+      "subject": "整页正文",
+      "state": "冷取数",
+      "invariant": "长度和摘要同时成立",
+      "observable": "实收摘要等于清单",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "5-physical",
+      "task_type": "质量保障",
+      "capability_family": "lineage",
+      "subject": "压缩片",
+      "state": "按清单读取",
+      "invariant": "只用该页物理区间",
+      "observable": "原样和压缩片返回同一明文契约",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/index.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/index.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      }
+    },
+    {
+      "id": "5-interval",
+      "task_type": "质量保障",
+      "capability_family": "policy_rules",
+      "subject": "页内字节",
+      "state": "区间请求",
+      "invariant": "末字节包含在响应",
+      "observable": "边界请求返回最后一个字节",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marlwindow/slices.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "range"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/slices.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "window"
+        ]
+      }
+    },
+    {
+      "id": "5-hot",
+      "task_type": "质量保障",
+      "capability_family": "resource_lifecycle",
+      "subject": "驻留页",
+      "state": "热读",
+      "invariant": "正文保持不可变",
+      "observable": "后续请求报告命中",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "get"
+        ]
+      }
+    },
+    {
+      "id": "5-resize",
+      "task_type": "质量保障",
+      "capability_family": "capacity",
+      "subject": "驻留额度",
+      "state": "进程中缩小",
+      "invariant": "驻留字节不能越过上限",
+      "observable": "缩容后驻留降到指定额度",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/gate.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/gate.py"
+        ],
+        "functions": [
+          "resize"
+        ]
+      }
+    },
+    {
+      "id": "5-wait",
+      "task_type": "质量保障",
+      "capability_family": "time_semantics",
+      "subject": "还原读",
+      "state": "排队",
+      "invariant": "期限与入队时间绑定",
+      "observable": "等待到期与即时拒绝分开",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "_enter"
+        ]
+      }
+    },
+    {
+      "id": "5-admit",
+      "task_type": "质量保障",
+      "capability_family": "concurrency",
+      "subject": "还原名额",
+      "state": "拥塞",
+      "invariant": "入场及退出成对",
+      "observable": "名额溢出时唯一入场者完成",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "5-edition",
+      "task_type": "质量保障",
+      "capability_family": "versioning_audit",
+      "subject": "生效代次",
+      "state": "连续流量期间发布",
+      "invariant": "在途保留入场设定",
+      "observable": "同一进程的两张响应代次不同",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "5-conflict",
+      "task_type": "质量保障",
+      "capability_family": "concurrency",
+      "subject": "期望代次",
+      "state": "并行控制提交",
+      "invariant": "旧代次不能覆盖当前设置",
+      "observable": "陈旧提交收到 409",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "5-restore",
+      "task_type": "质量保障",
+      "capability_family": "recovery_rollback",
+      "subject": "历史策略",
+      "state": "人工复原",
+      "invariant": "代次继续单调",
+      "observable": "旧值重新生效且新代次可见",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "restore-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "5-media",
+      "task_type": "质量保障",
+      "capability_family": "error_propagation",
+      "subject": "受损页",
+      "state": "校验失败",
+      "invariant": "失配字节不能发布",
+      "observable": "损页拒绝且邻页可取",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "damaged-media"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "5-delivery",
+      "task_type": "质量保障",
+      "capability_family": "resource_lifecycle",
+      "subject": "发出连接",
+      "state": "读端提前断开",
+      "invariant": "发送中断不作发送成功",
+      "observable": "发送中断并可再读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/server.py"
+      ],
+      "workflow_ids": [
+        "disconnect"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/delivery.py",
+          "marlwindow/server.py"
+        ],
+        "functions": [
+          "send_page"
+        ]
+      }
+    },
+    {
+      "id": "5-events",
+      "task_type": "质量保障",
+      "capability_family": "versioning_audit",
+      "subject": "请求读号",
+      "state": "最近阶段",
+      "invariant": "准备与发送独立记录",
+      "observable": "客户端读号能与两个事件连通",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/readlog.py",
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/readlog.py",
+          "marlwindow/service.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      }
+    },
+    {
+      "id": "5-proc",
+      "task_type": "质量保障",
+      "capability_family": "snapshot_consistency",
+      "subject": "运行实例",
+      "state": "进程存活",
+      "invariant": "一实例身份始终固定",
+      "observable": "Linux 下实际读操作、线程与 RSS 可见",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/process.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/process.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "8-dictionary",
+      "task_type": "问题排查与诊断",
+      "capability_family": "lineage",
+      "subject": "恢复字典",
+      "state": "归档已加载",
+      "invariant": "准确身份由内容决定",
+      "observable": "清单区分两套字典",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/dictionaries.py",
+        "marlwindow/archive.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/dictionaries.py",
+          "marlwindow/archive.py"
+        ],
+        "functions": [
+          "load_dictionaries"
+        ]
+      }
+    },
+    {
+      "id": "8-integrity",
+      "task_type": "问题排查与诊断",
+      "capability_family": "error_propagation",
+      "subject": "整页正文",
+      "state": "冷取数",
+      "invariant": "长度和摘要同时成立",
+      "observable": "实收摘要等于清单",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "8-physical",
+      "task_type": "问题排查与诊断",
+      "capability_family": "lineage",
+      "subject": "压缩片",
+      "state": "按清单读取",
+      "invariant": "只用该页物理区间",
+      "observable": "原样和压缩片返回同一明文契约",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/index.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/index.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      }
+    },
+    {
+      "id": "8-interval",
+      "task_type": "问题排查与诊断",
+      "capability_family": "policy_rules",
+      "subject": "页内字节",
+      "state": "区间请求",
+      "invariant": "末字节包含在响应",
+      "observable": "边界请求返回最后一个字节",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marlwindow/slices.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "range"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/slices.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "window"
+        ]
+      }
+    },
+    {
+      "id": "8-hot",
+      "task_type": "问题排查与诊断",
+      "capability_family": "resource_lifecycle",
+      "subject": "驻留页",
+      "state": "热读",
+      "invariant": "正文保持不可变",
+      "observable": "后续请求报告命中",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "get"
+        ]
+      }
+    },
+    {
+      "id": "8-resize",
+      "task_type": "问题排查与诊断",
+      "capability_family": "capacity",
+      "subject": "驻留额度",
+      "state": "进程中缩小",
+      "invariant": "驻留字节不能越过上限",
+      "observable": "缩容后驻留降到指定额度",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/gate.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/gate.py"
+        ],
+        "functions": [
+          "resize"
+        ]
+      }
+    },
+    {
+      "id": "8-wait",
+      "task_type": "问题排查与诊断",
+      "capability_family": "time_semantics",
+      "subject": "还原读",
+      "state": "排队",
+      "invariant": "期限与入队时间绑定",
+      "observable": "等待到期与即时拒绝分开",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "_enter"
+        ]
+      }
+    },
+    {
+      "id": "8-admit",
+      "task_type": "问题排查与诊断",
+      "capability_family": "concurrency",
+      "subject": "还原名额",
+      "state": "拥塞",
+      "invariant": "入场及退出成对",
+      "observable": "名额溢出时唯一入场者完成",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "8-edition",
+      "task_type": "问题排查与诊断",
+      "capability_family": "versioning_audit",
+      "subject": "生效代次",
+      "state": "连续流量期间发布",
+      "invariant": "在途保留入场设定",
+      "observable": "同一进程的两张响应代次不同",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "8-conflict",
+      "task_type": "问题排查与诊断",
+      "capability_family": "concurrency",
+      "subject": "期望代次",
+      "state": "并行控制提交",
+      "invariant": "旧代次不能覆盖当前设置",
+      "observable": "陈旧提交收到 409",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "8-restore",
+      "task_type": "问题排查与诊断",
+      "capability_family": "recovery_rollback",
+      "subject": "历史策略",
+      "state": "人工复原",
+      "invariant": "代次继续单调",
+      "observable": "旧值重新生效且新代次可见",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "restore-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "8-media",
+      "task_type": "问题排查与诊断",
+      "capability_family": "error_propagation",
+      "subject": "受损页",
+      "state": "校验失败",
+      "invariant": "失配字节不能发布",
+      "observable": "损页拒绝且邻页可取",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "damaged-media"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "8-delivery",
+      "task_type": "问题排查与诊断",
+      "capability_family": "resource_lifecycle",
+      "subject": "发出连接",
+      "state": "读端提前断开",
+      "invariant": "发送中断不作发送成功",
+      "observable": "发送中断并可再读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/server.py"
+      ],
+      "workflow_ids": [
+        "disconnect"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/delivery.py",
+          "marlwindow/server.py"
+        ],
+        "functions": [
+          "send_page"
+        ]
+      }
+    },
+    {
+      "id": "8-events",
+      "task_type": "问题排查与诊断",
+      "capability_family": "versioning_audit",
+      "subject": "请求读号",
+      "state": "最近阶段",
+      "invariant": "准备与发送独立记录",
+      "observable": "客户端读号能与两个事件连通",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/readlog.py",
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/readlog.py",
+          "marlwindow/service.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      }
+    },
+    {
+      "id": "8-proc",
+      "task_type": "问题排查与诊断",
+      "capability_family": "snapshot_consistency",
+      "subject": "运行实例",
+      "state": "进程存活",
+      "invariant": "一实例身份始终固定",
+      "observable": "Linux 下实际读操作、线程与 RSS 可见",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/process.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/process.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "9-dictionary",
+      "task_type": "部署运维",
+      "capability_family": "lineage",
+      "subject": "恢复字典",
+      "state": "归档已加载",
+      "invariant": "准确身份由内容决定",
+      "observable": "清单区分两套字典",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/dictionaries.py",
+        "marlwindow/archive.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/dictionaries.py",
+          "marlwindow/archive.py"
+        ],
+        "functions": [
+          "load_dictionaries"
+        ]
+      }
+    },
+    {
+      "id": "9-integrity",
+      "task_type": "部署运维",
+      "capability_family": "error_propagation",
+      "subject": "整页正文",
+      "state": "冷取数",
+      "invariant": "长度和摘要同时成立",
+      "observable": "实收摘要等于清单",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "9-physical",
+      "task_type": "部署运维",
+      "capability_family": "lineage",
+      "subject": "压缩片",
+      "state": "按清单读取",
+      "invariant": "只用该页物理区间",
+      "observable": "原样和压缩片返回同一明文契约",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/index.py"
+      ],
+      "workflow_ids": [
+        "checked-page"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/index.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      }
+    },
+    {
+      "id": "9-interval",
+      "task_type": "部署运维",
+      "capability_family": "policy_rules",
+      "subject": "页内字节",
+      "state": "区间请求",
+      "invariant": "末字节包含在响应",
+      "observable": "边界请求返回最后一个字节",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marlwindow/slices.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "range"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/slices.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "window"
+        ]
+      }
+    },
+    {
+      "id": "9-hot",
+      "task_type": "部署运维",
+      "capability_family": "resource_lifecycle",
+      "subject": "驻留页",
+      "state": "热读",
+      "invariant": "正文保持不可变",
+      "observable": "后续请求报告命中",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "get"
+        ]
+      }
+    },
+    {
+      "id": "9-resize",
+      "task_type": "部署运维",
+      "capability_family": "capacity",
+      "subject": "驻留额度",
+      "state": "进程中缩小",
+      "invariant": "驻留字节不能越过上限",
+      "observable": "缩容后驻留降到指定额度",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marlwindow/resident.py",
+        "marlwindow/gate.py"
+      ],
+      "workflow_ids": [
+        "residency"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/resident.py",
+          "marlwindow/gate.py"
+        ],
+        "functions": [
+          "resize"
+        ]
+      }
+    },
+    {
+      "id": "9-wait",
+      "task_type": "部署运维",
+      "capability_family": "time_semantics",
+      "subject": "还原读",
+      "state": "排队",
+      "invariant": "期限与入队时间绑定",
+      "observable": "等待到期与即时拒绝分开",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "_enter"
+        ]
+      }
+    },
+    {
+      "id": "9-admit",
+      "task_type": "部署运维",
+      "capability_family": "concurrency",
+      "subject": "还原名额",
+      "state": "拥塞",
+      "invariant": "入场及退出成对",
+      "observable": "名额溢出时唯一入场者完成",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "queue"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "9-edition",
+      "task_type": "部署运维",
+      "capability_family": "versioning_audit",
+      "subject": "生效代次",
+      "state": "连续流量期间发布",
+      "invariant": "在途保留入场设定",
+      "observable": "同一进程的两张响应代次不同",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "9-conflict",
+      "task_type": "部署运维",
+      "capability_family": "concurrency",
+      "subject": "期望代次",
+      "state": "并行控制提交",
+      "invariant": "旧代次不能覆盖当前设置",
+      "observable": "陈旧提交收到 409",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "publish-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "9-restore",
+      "task_type": "部署运维",
+      "capability_family": "recovery_rollback",
+      "subject": "历史策略",
+      "state": "人工复原",
+      "invariant": "代次继续单调",
+      "observable": "旧值重新生效且新代次可见",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "marlwindow/editions.py",
+        "marlwindow/gate.py",
+        "marlwindow/control.py"
+      ],
+      "workflow_ids": [
+        "restore-live"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/editions.py",
+          "marlwindow/gate.py",
+          "marlwindow/control.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      }
+    },
+    {
+      "id": "9-media",
+      "task_type": "部署运维",
+      "capability_family": "error_propagation",
+      "subject": "受损页",
+      "state": "校验失败",
+      "invariant": "失配字节不能发布",
+      "observable": "损页拒绝且邻页可取",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "marlwindow/archive.py",
+        "marlwindow/expand.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "damaged-media"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/archive.py",
+          "marlwindow/expand.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "inflate"
+        ]
+      }
+    },
+    {
+      "id": "9-delivery",
+      "task_type": "部署运维",
+      "capability_family": "resource_lifecycle",
+      "subject": "发出连接",
+      "state": "读端提前断开",
+      "invariant": "发送中断不作发送成功",
+      "observable": "发送中断并可再读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/server.py"
+      ],
+      "workflow_ids": [
+        "disconnect"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/delivery.py",
+          "marlwindow/server.py"
+        ],
+        "functions": [
+          "send_page"
+        ]
+      }
+    },
+    {
+      "id": "9-events",
+      "task_type": "部署运维",
+      "capability_family": "versioning_audit",
+      "subject": "请求读号",
+      "state": "最近阶段",
+      "invariant": "准备与发送独立记录",
+      "observable": "客户端读号能与两个事件连通",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/readlog.py",
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/readlog.py",
+          "marlwindow/service.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      }
+    },
+    {
+      "id": "9-proc",
+      "task_type": "部署运维",
+      "capability_family": "snapshot_consistency",
+      "subject": "运行实例",
+      "state": "进程存活",
+      "invariant": "一实例身份始终固定",
+      "observable": "Linux 下实际读操作、线程与 RSS 可见",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/process.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/process.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "2-events",
+      "task_type": "代码重构",
+      "capability_family": "versioning_audit",
+      "subject": "请求读号",
+      "state": "最近阶段",
+      "invariant": "准备与发送独立记录",
+      "observable": "客户端读号能与两个事件连通",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marlwindow/readlog.py",
+        "marlwindow/service.py",
+        "marlwindow/delivery.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/readlog.py",
+          "marlwindow/service.py",
+          "marlwindow/delivery.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      }
+    },
+    {
+      "id": "6-proc",
+      "task_type": "项目维护",
+      "capability_family": "snapshot_consistency",
+      "subject": "运行实例",
+      "state": "进程存活",
+      "invariant": "一实例身份始终固定",
+      "observable": "Linux 下实际读操作、线程与 RSS 可见",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/process.py",
+        "marlwindow/service.py"
+      ],
+      "workflow_ids": [
+        "observations"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/process.py",
+          "marlwindow/service.py"
+        ],
+        "functions": [
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "7-delivery",
+      "task_type": "技术讨论",
+      "capability_family": "resource_lifecycle",
+      "subject": "发出连接",
+      "state": "读端提前断开",
+      "invariant": "发送中断不作发送成功",
+      "observable": "发送中断并可再读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "marlwindow/delivery.py",
+        "marlwindow/server.py"
+      ],
+      "workflow_ids": [
+        "disconnect"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/delivery.py",
+          "marlwindow/server.py"
+        ],
+        "functions": [
+          "send_page"
+        ]
+      }
+    },
+    {
+      "id": "10-logical",
+      "task_type": "泛Agent需求",
+      "capability_family": "snapshot_consistency",
+      "subject": "快照卷",
+      "state": "清单就绪",
+      "invariant": "逻辑范围保留空洞",
+      "observable": "宣告 16 KiB 间隙",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marlwindow/index.py",
+        "marlwindow/archive.py",
+        "marlwindow/model.py"
+      ],
+      "workflow_ids": [
+        "catalog"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marlwindow/index.py",
+          "marlwindow/archive.py",
+          "marlwindow/model.py"
+        ],
+        "functions": [
+          "load_shelves"
+        ]
+      }
+    }
+  ]
+}

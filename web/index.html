@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>垩窗 · 备份页还原台</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body>
+<header class="top"><div class="frame brand"><span class="mark" aria-hidden="true"></span><span>垩窗</span><span class="brand-sub">备份页还原台</span><span id="connection" class="signal" role="status">连接中</span></div></header>
+<main class="frame">
+  <div class="workhead"><div><h1>在线还原</h1><p id="instance">正在读取服务身份</p></div><button id="refresh" class="secondary" type="button">立即刷新</button></div>
+  <p id="failure" class="error" role="alert" hidden></p>
+  <dl class="metrics" aria-label="当前服务资源">
+    <div><dt>解包中</dt><dd id="active">—</dd></div><div><dt>等待还原</dt><dd id="waiting">—</dd></div>
+    <div><dt>驻留页</dt><dd id="resident">—</dd></div><div><dt>进程常驻内存</dt><dd id="rss">—</dd></div>
+  </dl>
+  <div class="workbench">
+    <section class="panel inventory" aria-labelledby="inventory-title">
+      <div class="panel-title"><div><h2 id="inventory-title">页清单</h2><p id="shelf-summary">指定卷和页号，拉取并核对实际字节。</p></div><label class="compact">备份卷 <select id="shelf"></select></label></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">页号</th><th scope="col">卷内起点</th><th scope="col">还原大小</th><th scope="col">字典</th><th scope="col">操作</th></tr></thead><tbody id="pages"></tbody></table></div>
+      <div class="readbar"><form id="read-form"><label>页号 <input name="page" id="page" required type="number" min="0" max="999999999" value="0"></label><label>从字节 <input name="start" type="number" min="0" placeholder="可选"></label><label>到字节（含） <input name="end" type="number" min="0" placeholder="可选"></label><button>核验读取</button></form><output id="read-result" role="status">整页读取会核对浏览器收到的字节摘要。</output></div>
+    </section>
+    <section class="panel controls" aria-labelledby="policy-title">
+      <div class="panel-title"><div><h2 id="policy-title">还原策略</h2><p id="edition">正在读取生效代次</p></div></div>
+      <form id="publish" class="settings"><label>并发名额<input type="number" name="workers" min="1" max="24" required></label><label>等待名额<input type="number" name="queue" min="0" max="96" required></label><label>等待上限（ms）<input type="number" name="wait_ms" min="0" max="2500" required></label><label>冷读间隔（ms）<input type="number" name="read_gap_ms" min="0" max="300" required></label><label class="full">驻留额度（字节）<input type="number" name="resident_bytes" min="0" max="67108864" required></label><button class="full">发布到当前进程</button></form>
+      <form id="restore" class="restore"><label>历史代次 <select id="history" name="target"></select></label><button class="secondary">复原</button></form>
+      <output id="policy-result" role="status"></output>
+    </section>
+  </div>
+  <section class="panel timeline" aria-labelledby="events-title"><div class="panel-title"><div><h2 id="events-title">请求轨迹</h2><p>解包和发送分别记录。发送完成以客户端实际收齐为准。</p></div><span id="sample-time"></span></div><div class="table-scroll"><table><thead><tr><th scope="col">请求</th><th scope="col">卷 / 页</th><th scope="col">代次</th><th scope="col">事件</th><th scope="col">排队</th><th scope="col">冷读</th><th scope="col">解包</th><th scope="col">阶段耗时</th></tr></thead><tbody id="events"></tbody></table></div></section>
+</main>
+</body>
+</html>

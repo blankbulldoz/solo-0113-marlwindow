@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "project_name": "solo-0113-marlwindow",
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "transport",
+      "purpose": "解析受控 HTTP 入口、生成响应并限制连接",
+      "paths": [
+        "marlwindow/server.py",
+        "marlwindow/request.py",
+        "marlwindow/response.py",
+        "marlwindow/routes.py",
+        "marlwindow/errors.py",
+        "marlwindow/__main__.py"
+      ]
+    },
+    {
+      "id": "archive",
+      "purpose": "清单页归属、逻辑断续、物理偏移和文件读取",
+      "paths": [
+        "marlwindow/model.py",
+        "marlwindow/index.py",
+        "marlwindow/archive.py"
+      ]
+    },
+    {
+      "id": "integrity",
+      "purpose": "字典归档、明文验证与页切片",
+      "paths": [
+        "marlwindow/dictionaries.py",
+        "marlwindow/expand.py",
+        "marlwindow/slices.py"
+      ]
+    },
+    {
+      "id": "residency",
+      "purpose": "已验证页 LRU、字节额度和淘汰",
+      "paths": [
+        "marlwindow/resident.py"
+      ]
+    },
+    {
+      "id": "admission",
+      "purpose": "排队、占用和运行代次",
+      "paths": [
+        "marlwindow/gate.py"
+      ]
+    },
+    {
+      "id": "control",
+      "purpose": "配置边界、条件发布和历史代次",
+      "paths": [
+        "marlwindow/settings.py",
+        "marlwindow/editions.py",
+        "marlwindow/control.py"
+      ]
+    },
+    {
+      "id": "restore",
+      "purpose": "编排页归属、入场、冷取数、还原和驻留交付",
+      "paths": [
+        "marlwindow/service.py"
+      ]
+    },
+    {
+      "id": "delivery",
+      "purpose": "用户连接的正文发送与终结",
+      "paths": [
+        "marlwindow/delivery.py"
+      ]
+    },
+    {
+      "id": "observations",
+      "purpose": "阶段记录簿与外部进程快照",
+      "paths": [
+        "marlwindow/readlog.py",
+        "marlwindow/process.py"
+      ]
+    },
+    {
+      "id": "desk",
+      "purpose": "中文工作面与安置静态资源",
+      "paths": [
+        "marlwindow/static.py",
+        "web/api.js",
+        "web/desk.css",
+        "web/desk.js",
+        "web/index.html",
+        "web/profiles.js",
+        "web/shelves.js",
+        "web/telemetry.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "catalog",
+      "name": "检查卷内界线和字典归属",
+      "entry": "GET /api/shelves/{shelf}",
+      "success": "卷范围、各页起点和两种字典摘要",
+      "failure": "陌生卷 404",
+      "module_ids": [
+        "transport",
+        "archive",
+        "integrity"
+      ],
+      "steps": [
+        "启动归档核验",
+        "返回页清单"
+      ],
+      "verification": "python3 -m examples.workflows catalog"
+    },
+    {
+      "id": "checked-page",
+      "name": "核验并接收整页",
+      "entry": "GET /api/pages/{shelf}/{page}",
+      "success": "25 页的实收长度和 SHA-256 符合清单",
+      "failure": "空洞页 404",
+      "module_ids": [
+        "transport",
+        "restore",
+        "archive",
+        "integrity",
+        "admission",
+        "residency",
+        "delivery",
+        "observations"
+      ],
+      "steps": [
+        "按卷取得页",
+        "验证并实际接收字节"
+      ],
+      "verification": "python3 -m examples.workflows checked-page"
+    },
+    {
+      "id": "range",
+      "name": "只恢复一个页内区间",
+      "entry": "GET /api/pages/mosaic/1 + Range",
+      "success": "返回逐字节一致的片段和闭合范围响应头",
+      "failure": "末端越界 416",
+      "module_ids": [
+        "transport",
+        "restore",
+        "integrity",
+        "archive",
+        "delivery"
+      ],
+      "steps": [
+        "检查页内端点",
+        "还原整页并交付片段"
+      ],
+      "verification": "python3 -m examples.workflows range"
+    },
+    {
+      "id": "residency",
+      "name": "调整已还原页驻留",
+      "entry": "POST /api/profile/publish + GET /api/pages/mosaic/0",
+      "success": "32 KiB 可命中，缩容到 0 后复读内容一致",
+      "failure": "大页超过容量仍正常取得且不入驻留",
+      "module_ids": [
+        "transport",
+        "control",
+        "admission",
+        "restore",
+        "residency",
+        "observations"
+      ],
+      "steps": [
+        "复读形成驻留",
+        "热缩容并比对"
+      ],
+      "verification": "python3 -m examples.workflows residency"
+    },
+    {
+      "id": "queue",
+      "name": "跨等待窗口恢复页",
+      "entry": "GET /api/pages/kiln/0..2",
+      "success": "唯一入场读取按内容完成",
+      "failure": "等待超时与额度拒绝分别返回 503",
+      "module_ids": [
+        "transport",
+        "admission",
+        "restore",
+        "control",
+        "observations"
+      ],
+      "steps": [
+        "占据唯一名额",
+        "并发触发等待及溢出"
+      ],
+      "verification": "python3 -m examples.workflows queue"
+    },
+    {
+      "id": "publish-live",
+      "name": "在线换解包策略",
+      "entry": "POST /api/profile/publish",
+      "success": "旧在途沿用旧代次，新请求入新代次且同实例",
+      "failure": "过期发布 409",
+      "module_ids": [
+        "transport",
+        "control",
+        "admission",
+        "restore",
+        "observations"
+      ],
+      "steps": [
+        "占住旧代次",
+        "发布时复读且核对服务身份"
+      ],
+      "verification": "python3 -m examples.workflows publish-live"
+    },
+    {
+      "id": "restore-live",
+      "name": "复用历史设定",
+      "entry": "POST /api/profile/restore",
+      "success": "新代次正文一致且驻留重新生效",
+      "failure": "未知历史 404",
+      "module_ids": [
+        "transport",
+        "control",
+        "admission",
+        "residency",
+        "restore"
+      ],
+      "steps": [
+        "观察历史设定",
+        "发布复原并实读"
+      ],
+      "verification": "python3 -m examples.workflows restore-live"
+    },
+    {
+      "id": "observations",
+      "name": "从浏览器状态追到一次读",
+      "entry": "GET /api/events + GET /api/state",
+      "success": "读取 ID 对应准备和发送，失败另计",
+      "failure": "缺页不应有发送事件",
+      "module_ids": [
+        "transport",
+        "restore",
+        "delivery",
+        "observations"
+      ],
+      "steps": [
+        "请求多种结果",
+        "比对过程与累计"
+      ],
+      "verification": "python3 -m examples.workflows observations"
+    },
+    {
+      "id": "damaged-media",
+      "name": "隔离坏页并继续恢复",
+      "entry": "GET /api/pages/ribbon/{page}",
+      "success": "邻页保持可读",
+      "failure": "坏页 422 且没有伪造正文",
+      "module_ids": [
+        "transport",
+        "archive",
+        "integrity",
+        "restore",
+        "observations"
+      ],
+      "steps": [
+        "读取受损的演示介质",
+        "核对同卷邻页"
+      ],
+      "verification": "python3 -m examples.workflows damaged-media"
+    },
+    {
+      "id": "disconnect",
+      "name": "中止读取后再次恢复",
+      "entry": "GET /api/pages/ribbon/0",
+      "success": "同一实例的后续完整读取正确",
+      "failure": "断开的发送以 send_aborted 终结",
+      "module_ids": [
+        "transport",
+        "delivery",
+        "observations",
+        "restore",
+        "residency"
+      ],
+      "steps": [
+        "建立真实慢接收",
+        "中途断开并继续读"
+      ],
+      "verification": "python3 -m examples.workflows disconnect"
+    },
+    {
+      "id": "web",
+      "name": "值守台获取相同运行事实",
+      "entry": "GET / + GET /api/state + POST /api/profile/publish",
+      "success": "工作台资源可加载，生效代次可见且可改",
+      "failure": "未知资源 404",
+      "module_ids": [
+        "desk",
+        "transport",
+        "control",
+        "observations",
+        "residency"
+      ],
+      "steps": [
+        "读取工作面和所见代次",
+        "提交并重新观察额度"
+      ],
+      "verification": "python3 -m examples.workflows web"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "清单边界与字典指纹",
+      "强制明文字节校验",
+      "页内范围",
+      "按字节驻留",
+      "有界排队",
+      "配置比较与发布",
+      "运行态复原",
+      "在途代次固定",
+      "阶段记录簿",
+      "进程采样",
+      "发送终结",
+      "坏页隔离"
+    ]
+  }
+}
