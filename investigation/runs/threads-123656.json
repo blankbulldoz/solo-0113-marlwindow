@@ -1,0 +1,104 @@
+{
+  "pid": 529,
+  "pause_ms": 85,
+  "states_during_pause": [
+    {
+      "at_ms": 123656547.77,
+      "threads": [
+        {
+          "tid": 529,
+          "state": "S",
+          "utime": 6,
+          "stime": 2,
+          "blkio_delay_ticks": 0
+        },
+        {
+          "tid": 1463,
+          "state": "S",
+          "utime": 0,
+          "stime": 0,
+          "blkio_delay_ticks": 0
+        }
+      ]
+    },
+    {
+      "at_ms": 123656568.63,
+      "threads": [
+        {
+          "tid": 529,
+          "state": "S",
+          "utime": 6,
+          "stime": 2,
+          "blkio_delay_ticks": 0
+        },
+        {
+          "tid": 1463,
+          "state": "S",
+          "utime": 0,
+          "stime": 0,
+          "blkio_delay_ticks": 0
+        }
+      ]
+    },
+    {
+      "at_ms": 123656589.66,
+      "threads": [
+        {
+          "tid": 529,
+          "state": "S",
+          "utime": 6,
+          "stime": 2,
+          "blkio_delay_ticks": 0
+        },
+        {
+          "tid": 1463,
+          "state": "S",
+          "utime": 0,
+          "stime": 0,
+          "blkio_delay_ticks": 0
+        }
+      ]
+    },
+    {
+      "at_ms": 123656610.25,
+      "threads": [
+        {
+          "tid": 529,
+          "state": "S",
+          "utime": 6,
+          "stime": 2,
+          "blkio_delay_ticks": 0
+        },
+        {
+          "tid": 1463,
+          "state": "S",
+          "utime": 0,
+          "stime": 0,
+          "blkio_delay_ticks": 0
+        }
+      ]
+    }
+  ],
+  "note": "整页 SHA-256 核对由 probe.py 完成；本脚本只采线程状态",
+  "process_after": {
+    "pid": 529,
+    "instance": "13f1979d654b406da6af1e523e47ea55",
+    "uptime_ms": 211285,
+    "threads": 2,
+    "rss_kib": 19676,
+    "fds": 6,
+    "read_calls": 876,
+    "physical_read_bytes": 5763072,
+    "cpu_ticks": 50
+  },
+  "totals": {
+    "activation": 19,
+    "publish": 14,
+    "prepare": 113,
+    "expanded": 113,
+    "send": 113,
+    "sent": 113,
+    "restore": 5
+  },
+  "declared_page6": "0d189e76e9672b2a6e71e14dfdf6e387721dc961bb12b21754827c94de745760"
+}

@@ -1,0 +1,155 @@
+{
+  "started_at_ms": 123783326.85,
+  "runs": [
+    {
+      "read_gap_ms": 42,
+      "edition": 2,
+      "page": 2,
+      "status": 200,
+      "digest_ok": true,
+      "client_total_ms": 46.97,
+      "server_queue_ms": 0.27,
+      "server_read_ms_includes_gap_sleep": 42.19,
+      "server_expand_ms": 2.21,
+      "proc_delta": {
+        "read_calls": 8,
+        "physical_read_bytes": 0,
+        "cpu_ticks": 1,
+        "rss_kib": 21408,
+        "threads": 2,
+        "fds": 6
+      }
+    },
+    {
+      "read_gap_ms": 0,
+      "edition": 3,
+      "page": 3,
+      "status": 200,
+      "digest_ok": true,
+      "client_total_ms": 4.16,
+      "server_queue_ms": 0.01,
+      "server_read_ms_includes_gap_sleep": 0.08,
+      "server_expand_ms": 2.21,
+      "proc_delta": {
+        "read_calls": 9,
+        "physical_read_bytes": 0,
+        "cpu_ticks": 0,
+        "rss_kib": 21436,
+        "threads": 3,
+        "fds": 7
+      }
+    },
+    {
+      "read_gap_ms": 42,
+      "edition": 4,
+      "page": 4,
+      "status": 200,
+      "digest_ok": true,
+      "client_total_ms": 47.19,
+      "server_queue_ms": 0.01,
+      "server_read_ms_includes_gap_sleep": 42.18,
+      "server_expand_ms": 2.67,
+      "proc_delta": {
+        "read_calls": 8,
+        "physical_read_bytes": 0,
+        "cpu_ticks": 1,
+        "rss_kib": 21436,
+        "threads": 2,
+        "fds": 6
+      }
+    },
+    {
+      "read_gap_ms": 0,
+      "edition": 5,
+      "page": 5,
+      "status": 200,
+      "digest_ok": true,
+      "client_total_ms": 10.59,
+      "server_queue_ms": 0.01,
+      "server_read_ms_includes_gap_sleep": 0.05,
+      "server_expand_ms": 6.1,
+      "proc_delta": {
+        "read_calls": 8,
+        "physical_read_bytes": 0,
+        "cpu_ticks": 0,
+        "rss_kib": 21436,
+        "threads": 2,
+        "fds": 6
+      }
+    }
+  ],
+  "restore": {
+    "edition": 6,
+    "profile": {
+      "workers": 2,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 42,
+      "resident_bytes": 0
+    },
+    "history": [
+      {
+        "edition": 1,
+        "profile": {
+          "workers": 4,
+          "queue": 32,
+          "wait_ms": 1000,
+          "read_gap_ms": 0,
+          "resident_bytes": 4194304
+        }
+      },
+      {
+        "edition": 2,
+        "profile": {
+          "workers": 2,
+          "queue": 32,
+          "wait_ms": 1000,
+          "read_gap_ms": 42,
+          "resident_bytes": 0
+        }
+      },
+      {
+        "edition": 3,
+        "profile": {
+          "workers": 2,
+          "queue": 32,
+          "wait_ms": 1000,
+          "read_gap_ms": 0,
+          "resident_bytes": 0
+        }
+      },
+      {
+        "edition": 4,
+        "profile": {
+          "workers": 2,
+          "queue": 32,
+          "wait_ms": 1000,
+          "read_gap_ms": 42,
+          "resident_bytes": 0
+        }
+      },
+      {
+        "edition": 5,
+        "profile": {
+          "workers": 2,
+          "queue": 32,
+          "wait_ms": 1000,
+          "read_gap_ms": 0,
+          "resident_bytes": 0
+        }
+      },
+      {
+        "edition": 6,
+        "profile": {
+          "workers": 2,
+          "queue": 32,
+          "wait_ms": 1000,
+          "read_gap_ms": 42,
+          "resident_bytes": 0
+        }
+      }
+    ],
+    "active": 0,
+    "waiting": 0
+  }
+}
