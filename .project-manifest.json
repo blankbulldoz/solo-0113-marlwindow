@@ -303,6 +303,29 @@
         "提交并重新观察额度"
       ],
       "verification": "python3 -m examples.workflows web"
+    },
+    {
+      "id": "sparse-recovery",
+      "name": "稀疏区间恢复与目标授权落盘",
+      "entry": "POST /api/recovery/{shelf}",
+      "success": "已核验段按绝对地址和授权落盘，恢复单四类清单恰好覆盖请求区间",
+      "failure": "坏页只进未核验清单不送正文，旧授权/被篡改恢复单被客户端拒绝",
+      "module_ids": [
+        "transport",
+        "restore",
+        "archive",
+        "integrity",
+        "admission",
+        "residency",
+        "observations"
+      ],
+      "steps": [
+        "提交绝对区间与目标授权",
+        "逐页走闸口核验并裁剪授权段",
+        "客户端独立核对恢复单摘要与段摘要",
+        "只把授权段写到目标文件绝对偏移"
+      ],
+      "verification": "python3 -m examples.workflows sparse-recovery"
     }
   ],
   "complexity": {
@@ -318,7 +341,8 @@
       "阶段记录簿",
       "进程采样",
       "发送终结",
-      "坏页隔离"
+      "坏页隔离",
+      "稀疏恢复与授权绑定"
     ]
   }
 }

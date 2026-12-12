@@ -53,6 +53,10 @@
       "command": "python3 -m examples.workflows disconnect"
     },
     {
+      "workflow_id": "sparse-recovery",
+      "command": "python3 -m examples.workflows sparse-recovery"
+    },
+    {
       "workflow_id": "web",
       "command": "python3 -m examples.workflows web"
     }

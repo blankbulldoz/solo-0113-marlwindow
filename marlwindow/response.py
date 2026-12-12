@@ -14,6 +14,6 @@ def respond(handler, status, body, content_type, headers=None):
         handler.wfile.write(body)
 
 
-def json_response(handler, value, status=200):
+def json_response(handler, value, status=200, headers=None):
     data = json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode()
-    respond(handler, status, data, 'application/json; charset=utf-8')
+    respond(handler, status, data, 'application/json; charset=utf-8', headers)

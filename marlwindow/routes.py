@@ -34,7 +34,12 @@ def serve_route(handler):
             body, mime = result
             respond(handler, 200, body, mime)
             return
-    if handler.command == 'POST' and root in ('/api/profile/publish', '/api/profile/restore'):
-        json_response(handler, change(service, parts[-1], payload(handler)))
-        return
+    if handler.command == 'POST':
+        if root in ('/api/profile/publish', '/api/profile/restore'):
+            json_response(handler, change(service, parts[-1], payload(handler)))
+            return
+        if len(parts) == 4 and parts[1:3] == ['api', 'recovery']:
+            order_id, order = service.recovery(parts[3], payload(handler))
+            json_response(handler, order, headers={'X-Read-Id': order_id})
+            return
     raise Problem(404, 'unknown_route', '没有该操作')
