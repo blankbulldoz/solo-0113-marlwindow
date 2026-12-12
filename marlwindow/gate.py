@@ -6,6 +6,12 @@ from time import monotonic
 from marlwindow.editions import Editions
 from marlwindow.errors import Problem
 
+CANCEL_POLL_MS = 50
+
+
+class AdmissionCancelled(Exception):
+    """调用方在等到还原名额之前撤销了请求。"""
+
 
 class Gate:
     def __init__(self, settings, resident):
@@ -15,12 +21,14 @@ class Gate:
         self._waiting = deque()
         self._active = 0
 
-    def _enter(self):
+    def _enter(self, cancel=None):
         with self._cv:
             edition, profile = self._editions.active()
             if not self._waiting and self._active < profile.workers:
                 self._active += 1
                 return edition, profile
+            if cancel is not None and cancel.is_set():
+                raise AdmissionCancelled()
             if len(self._waiting) >= profile.queue or profile.wait_ms == 0:
                 raise Problem(503, 'queue_full', '没有可用的还原名额')
             marker = object()
@@ -31,18 +39,24 @@ class Gate:
                     remaining = expires - monotonic()
                     if remaining <= 0:
                         raise Problem(503, 'queue_expired', '等待还原名额超时')
+                    if cancel is not None and cancel.is_set():
+                        raise AdmissionCancelled()
                     edition, profile = self._editions.active()
                     if self._waiting[0] is marker and self._active < profile.workers:
                         self._active += 1
                         return edition, profile
-                    self._cv.wait(remaining)
+                    wait = min(remaining, CANCEL_POLL_MS / 1000)
+                    if cancel is not None:
+                        self._cv.wait(wait)
+                    else:
+                        self._cv.wait(remaining)
             finally:
                 self._waiting.remove(marker)
                 self._cv.notify_all()
 
     @contextmanager
-    def admit(self):
-        edition, profile = self._enter()
+    def admit(self, cancel=None):
+        edition, profile = self._enter(cancel)
         try:
             yield edition, profile
         finally:

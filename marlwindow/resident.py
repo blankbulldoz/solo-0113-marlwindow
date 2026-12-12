@@ -17,6 +17,14 @@ class Resident:
                 self._pages.move_to_end(key)
             return data
 
+    def contains(self, key):
+        with self._lock:
+            return key in self._pages
+
+    def budget(self):
+        with self._lock:
+            return self._budget
+
     def accept(self, key, data):
         with self._lock:
             if len(data) > self._budget or key in self._pages:

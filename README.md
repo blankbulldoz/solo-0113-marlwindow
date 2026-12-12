@@ -25,6 +25,19 @@ python3 -m examples.traffic mixed --clients 8 --waves 3
 
 `examples.traffic` 以实收的 HTTP 正文验证整页摘要，报告客户端 p95、状态、命中情况、实例身份和前后计数。`repeat` 同时读 `ribbon/0`，`sweep` 遍历 `kiln`，`mixed` 并行读取大页和索引页。可通过 `--url` 指向隔离节点。默认策略为 4 个还原名额、32 个等待名额、1 秒等待上限、0 冷读间隔和 4 MiB 驻留额度。
 
+## 预热
+
+交接前可把即将实读的页先预热进驻留。预热与前台还原共用同一闸口名额和冷读间隔，可逐页观察、可随时取消；只有真正驻留的页才报告“已预热”，缺页标记为 `missing`，超过驻留额度的页标记为 `unresident`，取消后未开始的页不再读取。
+
+```bash
+curl -s -X POST http://127.0.0.1:8063/api/warmup -H 'Content-Type: application/json' \
+  -d '{"pages":[{"shelf":"mosaic","page":0},{"shelf":"mosaic","page":1},{"shelf":"mosaic","page":3}]}'
+curl -s http://127.0.0.1:8063/api/warmup/1
+curl -s -X POST http://127.0.0.1:8063/api/warmup/1/cancel -H 'Content-Type: application/json' -d '{"id":1}'
+```
+
+值守台的“页预热”面板按 `卷/页号` 每行一个目标提交，并在 1.8 秒轮询中展示逐页状态。`python3 -m examples.workflows warmup` 复演预热、缺页、超额度、取消重试和拥塞下的前台 p95。
+
 ## 隔离 Linux 复演
 
 ```bash

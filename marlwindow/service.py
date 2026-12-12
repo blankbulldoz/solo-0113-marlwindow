@@ -10,10 +10,8 @@ from marlwindow.process import Process
 from marlwindow.resident import Resident
 from marlwindow.settings import Settings
 from marlwindow.slices import window
-
-
-def millis(start):
-    return round((monotonic() - start) * 1000, 2)
+from marlwindow.timing import millis
+from marlwindow.warmup import WarmupManager
 
 
 @dataclass(frozen=True)
@@ -36,6 +34,7 @@ class Service:
         self.gate = Gate(settings, self.resident)
         self.readlog = ReadLog()
         self.process = Process()
+        self.warmup = WarmupManager(self.archive, self.gate, self.resident, self.readlog)
 
     def restore(self, name, number, header):
         request = self.readlog.begin()
@@ -73,4 +72,5 @@ class Service:
 
     def snapshot(self):
         return {'gate': self.gate.status(), 'resident': self.resident.status(),
-                'process': self.process.status(), 'totals': self.readlog.status(1)['totals']}
+                'process': self.process.status(), 'totals': self.readlog.status(1)['totals'],
+                'warmup': self.warmup.overview()}

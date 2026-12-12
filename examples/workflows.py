@@ -167,21 +167,95 @@ def disconnect(client):
 def web(client):
     for path, content in {'/': '页清单', '/desk.css': 'workbench', '/desk.js': 'setupShelves',
                           '/api.js': 'fetch', '/shelves.js': 'SHA-256', '/profiles.js': 'setupProfile',
-                          '/telemetry.js': 'renderEvents'}.items():
+                          '/telemetry.js': 'renderEvents', '/warmup.js': 'setupWarmup'}.items():
         code, _, body, _ = client.call(path)
         assert code == 200 and content in body.decode()
+    code, _, home, _ = client.call('/')
+    assert '页预热' in home.decode()
     assert client.call('/missing')[0] == 404
     assert client.data('/api/shelves')[0]['name'] == 'mosaic'
     state = client.data('/api/state')
     changed = client.profile(resident_bytes=65536)
     assert changed['edition'] == state['gate']['edition'] + 1
     assert client.data('/api/state')['resident']['budget'] == 65536
-    return {'assets': 7, 'missing': 404, 'edition': changed['edition']}
+    assert 'warmup' in state and state['warmup']['active_jobs'] == 0
+    return {'assets': 8, 'missing': 404, 'edition': changed['edition']}
+
+
+def warmup(client):
+    # 单名额 + 120ms 冷读间隔，让预热的入闸、取消都可被观察
+    client.profile(workers=1, queue=16, wait_ms=2000, read_gap_ms=120, resident_bytes=262144)
+
+    # 1) 一次提交 mosaic/0..3：已预热、缺页分开核对
+    job = client.wait_warmup(client.warmup([('mosaic', n) for n in range(4)])['id'])
+    by_page = {item['page']: item for item in job['pages']}
+    assert job['state'] == 'completed'
+    assert {by_page[n]['state'] for n in (0, 1, 2)} == {'ready'}
+    assert by_page[3]['state'] == 'missing' and by_page[3]['code'] == 'absent_page'
+
+    # 2) 命中的预热页随后实读：报命中且正文逐页核对正确
+    for number in (0, 1, 2):
+        item = client.page('mosaic', number)
+        declared = next(p for p in client.data('/api/shelves/mosaic')['pages']
+                        if p['number'] == number)
+        assert item['status'] == 200 and item['residency'] == 'hit'
+        assert item['digest'] == declared['sha256']
+    assert client.page('mosaic', 3)['status'] == 404
+
+    # 3) 预热途中取消：取消后未开始的页不再读取
+    cancelling = client.warmup([('kiln', n) for n in range(6)])
+    client.observe(lambda state: any(
+        j['id'] == cancelling['id'] and any(p['state'] == 'running' for p in j['pages'])
+        for j in state['warmup']['jobs']))
+    cancelled = client.cancel_warmup(cancelling['id'])
+    final = client.wait_warmup(cancelling['id'])
+    states = {(p['shelf'], p['page']): p['state'] for p in final['pages']}
+    assert cancelled['state'] in ('running', 'cancelled') and final['state'] == 'cancelled'
+    assert not any(state == 'running' for state in states.values())
+    assert any(state == 'cancelled' for state in states.values())
+
+    # 4) 重试含缺页和大于整个驻留额度的页：未驻留内容不得报告为命中准备好
+    retry = client.wait_warmup(client.warmup([('mosaic', 3), ('kiln', 5), ('kiln', 6),
+                                              ('mosaic', 0)])['id'])
+    retry_pages = {(p['shelf'], p['page']): p for p in retry['pages']}
+    assert retry_pages[('mosaic', 3)]['state'] == 'missing'
+    assert retry_pages[('kiln', 5)]['state'] == 'unresident'
+    assert retry_pages[('kiln', 6)]['state'] == 'unresident'
+    assert retry_pages[('mosaic', 0)]['state'] in ('ready', 'hit')
+    resident = client.data('/api/state')['resident']
+    assert resident['bytes'] <= 262144
+    # 超额度页没有进入驻留，实读仍是冷解包
+    oversize = client.page('kiln', 5)
+    assert oversize['status'] == 200 and oversize['residency'] == 'expanded'
+    assert client.data('/api/state')['resident']['bytes'] <= 262144
+
+    # 5) 4 名额 + 38ms 冷读间隔下，并发实读 mosaic/5 与三个 kiln 页，p95 不超过 150ms
+    client.profile(workers=4, queue=16, wait_ms=2000, read_gap_ms=38, resident_bytes=262144)
+    gate = client.data('/api/state')['gate']
+    client.data('/api/profile/publish',
+                {'expected': gate['edition'], 'profile': {**gate['profile'], 'resident_bytes': 0}})
+    gate = client.data('/api/state')['gate']
+    client.data('/api/profile/publish',
+                {'expected': gate['edition'], 'profile': {**gate['profile'], 'resident_bytes': 262144}})
+    targets = [('mosaic', 5), ('kiln', 0), ('kiln', 1), ('kiln', 2)]
+    declared = {name: {p['number']: p['sha256'] for p in client.data(f'/api/shelves/{name}')['pages']}
+                for name, _ in targets}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        reads = list(pool.map(lambda item: client.page(*item), targets))
+    measured = summary(reads)
+    assert all(item['status'] == 200 and item['digest'] == declared[name][page]
+               for (name, page), item in zip(targets, reads))
+    assert measured['p95_ms'] <= 150
+    assert client.data('/api/state')['resident']['bytes'] <= 262144
+    return {'job': job['id'], 'retry': retry['id'], 'cancelled': cancelling['id'],
+            'retry_states': {f'{k[0]}/{k[1]}': v['state'] for k, v in retry_pages.items()},
+            'foreground': measured, 'resident': client.data('/api/state')['resident']}
 
 
 WORKFLOWS = {'catalog': catalog, 'checked-page': checked_page, 'range': range_read, 'residency': residency,
              'queue': queue, 'publish-live': publish_live, 'restore-live': restore_live,
-             'observations': observations, 'damaged-media': media, 'disconnect': disconnect, 'web': web}
+             'observations': observations, 'warmup': warmup, 'damaged-media': media,
+             'disconnect': disconnect, 'web': web}
 
 
 def main():

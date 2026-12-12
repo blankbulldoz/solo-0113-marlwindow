@@ -14,7 +14,8 @@
   <p id="failure" class="error" role="alert" hidden></p>
   <dl class="metrics" aria-label="当前服务资源">
     <div><dt>解包中</dt><dd id="active">—</dd></div><div><dt>等待还原</dt><dd id="waiting">—</dd></div>
-    <div><dt>驻留页</dt><dd id="resident">—</dd></div><div><dt>进程常驻内存</dt><dd id="rss">—</dd></div>
+    <div><dt>驻留页</dt><dd id="resident">—</dd></div><div><dt>预热作业</dt><dd id="warmup-active">—</dd></div>
+    <div><dt>进程常驻内存</dt><dd id="rss">—</dd></div>
   </dl>
   <div class="workbench">
     <section class="panel inventory" aria-labelledby="inventory-title">
@@ -29,6 +30,12 @@
       <output id="policy-result" role="status"></output>
     </section>
   </div>
+  <section class="panel warmup" aria-labelledby="warmup-title">
+    <div class="panel-title"><div><h2 id="warmup-title">页预热</h2><p>后台预热与前台还原共享还原名额。只有真正驻留的页才报告“已预热”；缺页和超过驻留额度的页不会被当作命中准备好。</p></div></div>
+    <form id="warmup-form" class="warmbar"><label class="full">预热目标（每行一个，格式 卷/页号，例如 mosaic/0；缺页如 mosaic/3 会单独标记）<textarea rows="3" placeholder="mosaic/0&#10;mosaic/1&#10;mosaic/3" required></textarea></label><button type="submit">提交预热</button></form>
+    <output id="warmup-result" role="status">预热在后台逐个入闸，可在运行中取消，取消后尚未开始的页不会再读取。</output>
+    <div class="table-scroll"><table><thead><tr><th scope="col">作业</th><th scope="col">卷 / 页</th><th scope="col">状态</th><th scope="col">代次</th><th scope="col">操作</th></tr></thead><tbody id="warmup-jobs"></tbody></table></div>
+  </section>
   <section class="panel timeline" aria-labelledby="events-title"><div class="panel-title"><div><h2 id="events-title">请求轨迹</h2><p>解包和发送分别记录。发送完成以客户端实际收齐为准。</p></div><span id="sample-time"></span></div><div class="table-scroll"><table><thead><tr><th scope="col">请求</th><th scope="col">卷 / 页</th><th scope="col">代次</th><th scope="col">事件</th><th scope="col">排队</th><th scope="col">冷读</th><th scope="col">解包</th><th scope="col">阶段耗时</th></tr></thead><tbody id="events"></tbody></table></div></section>
 </main>
 </body>

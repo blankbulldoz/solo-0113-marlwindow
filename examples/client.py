@@ -53,3 +53,22 @@ class Client:
         return {'status': status, 'size': len(data), 'ms': time,
                 'digest': sha256(data).hexdigest(), 'edition': fields.get('X-Edition'),
                 'residency': fields.get('X-Residency'), 'request': fields.get('X-Read-Id')}
+
+    def warmup(self, targets):
+        return self.data('/api/warmup', {'pages': [{'shelf': shelf, 'page': page}
+                                                    for shelf, page in targets]})
+
+    def warmup_job(self, job_id):
+        return self.data(f'/api/warmup/{job_id}')
+
+    def cancel_warmup(self, job_id):
+        return self.data(f'/api/warmup/{job_id}/cancel', {'id': job_id})
+
+    def wait_warmup(self, job_id, timeout=3):
+        until = monotonic() + timeout
+        while monotonic() < until:
+            job = self.warmup_job(job_id)
+            if job['state'] in ('completed', 'cancelled'):
+                return job
+            sleep(.01)
+        raise RuntimeError('预热作业未在期限内结束')
