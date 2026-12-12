@@ -42,3 +42,12 @@ docker run --rm marlwindow:local python -m examples.workflows all
 ```
 
 工作流使用独立临时样本和 HTTP 进程，涵盖清单、全页、范围、驻留、排队、发布、复原、事件、介质错误、连接中断和工作台入口。正式测试套件延后。公开接口、介质不变量及书写语义详见 `PROJECT_SPEC.md`。
+
+## 慢连接终结验收
+
+`examples.acceptance` 在同一 Linux 实例内复演慢连接终结：`main` 跑两组各六条真实慢读，一组主动断开、一组读满正文，各夹入 12 个普通小页读；逐条核对客户端实收 SHA-256 与服务发送终结事件（按 `X-Read-Id` 一一对应），终结后 FD 须在 1 秒内回到各组起点，小页完整读取 p95 不超过 60ms。`control` 放置应当失败的对照：六条慢读留一条不终结、让一条普通连接退出，使发送终结计数与正常结束相同，验收必须指名未终结的那次慢读；随后关闭遗留连接核对其终态，再以全新一轮证明六条都能正常终结。任一硬性条件不满足即以非零码退出。
+
+```bash
+python3 -m examples.acceptance main
+python3 -m examples.acceptance control
+```
