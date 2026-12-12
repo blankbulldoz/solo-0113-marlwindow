@@ -21,7 +21,10 @@ export function renderEvents(events) {
   }
   for (const event of events.slice().reverse()) {
     const row = body.insertRow();
-    cell(row,event.request); cell(row,event.shelf == null ? null : `${event.shelf} / ${event.page}`); cell(row,event.edition);
+    cell(row,event.request);
+    const shelfCell = event.shelf == null ? null : (event.page == null ? event.shelf : `${event.shelf} / ${event.page}`);
+    cell(row,shelfCell);
+    cell(row,event.edition);
     const label = document.createElement('span'); label.className = 'tone'; label.textContent = labels[event.outcome] ?? '未分类';
     row.insertCell().append(label);
     for (const key of ['queue_ms','read_ms','expand_ms','elapsed_ms']) cell(row,event[key] == null ? null : `${event[key]} ms`);

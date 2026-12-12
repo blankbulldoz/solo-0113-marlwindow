@@ -26,6 +26,7 @@ class Reading:
     start: int
     size: int
     partial: bool
+    scope: str = 'global'
 
 
 class Service:
@@ -33,7 +34,7 @@ class Service:
         self.archive = Archive(root)
         settings = Settings()
         self.resident = Resident(settings.resident_bytes)
-        self.gate = Gate(settings, self.resident)
+        self.gate = Gate(settings, self.resident, shelf_names=list(self.archive.shelves))
         self.readlog = ReadLog()
         self.process = Process()
 
@@ -41,11 +42,15 @@ class Service:
         request = self.readlog.begin()
         started = monotonic()
         edition = queue_ms = read_ms = expand_ms = None
+        scope = None
         outcome = 'internal_error'
         try:
             page = self.archive.page(name, number)
             start, end, partial = window(header, page.size)
-            with self.gate.admit() as (edition, profile):
+            with self.gate.admit(name) as admission:
+                edition = admission.edition
+                scope = admission.scope
+                profile = admission.profile
                 queue_ms = millis(started)
                 key = (name, number)
                 data = self.resident.get(key)
@@ -62,13 +67,13 @@ class Service:
                     self.resident.accept(key, data)
                 outcome = 'hit' if cached else 'expanded'
                 return Reading(request, edition, cached, memoryview(data)[start:end], page.sha256,
-                               start, page.size, partial)
+                               start, page.size, partial, scope=admission.scope)
         except Problem as exc:
             outcome = exc.code
             raise
         finally:
             self.readlog.append('prepare', request=request, shelf=name, page=number, edition=edition,
-                               outcome=outcome, queue_ms=queue_ms, read_ms=read_ms,
+                               scope=scope, outcome=outcome, queue_ms=queue_ms, read_ms=read_ms,
                                expand_ms=expand_ms, elapsed_ms=millis(started))
 
     def snapshot(self):

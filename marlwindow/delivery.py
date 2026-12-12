@@ -6,6 +6,7 @@ from marlwindow.service import millis
 
 def send_page(handler, reading):
     headers = {'X-Read-Id': reading.request, 'X-Edition': reading.edition,
+               'X-Policy-Scope': reading.scope,
                'X-Page-SHA256': reading.sha256,
                'X-Residency': 'hit' if reading.cached else 'expanded', 'Accept-Ranges': 'bytes'}
     if reading.partial:

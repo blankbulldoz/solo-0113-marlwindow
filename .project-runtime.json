@@ -55,6 +55,10 @@
     {
       "workflow_id": "web",
       "command": "python3 -m examples.workflows web"
+    },
+    {
+      "workflow_id": "shelf-shift",
+      "command": "python3 -m examples.workflows shelf-shift"
     }
   ]
 }

@@ -42,14 +42,33 @@ class Client:
             sleep(.005)
         raise RuntimeError('所需运行状态未出现')
 
-    def profile(self, **updates):
+    def profile(self, shelf=None, **updates):
         gate = self.data('/api/state')['gate']
-        return self.data('/api/profile/publish', {'expected': gate['edition'],
-                                                  'profile': {**gate['profile'], **updates}})
+        if shelf is None:
+            return self.data('/api/profile/publish',
+                             {'expected': gate['edition'],
+                              'profile': {**gate['profile'], **updates}})
+        entry = gate['shelves'][shelf]
+        return self.data('/api/profile/publish',
+                         {'expected': entry['edition'], 'shelf': shelf,
+                          'profile': {**entry['profile'], **updates}})
+
+    def restore_profile(self, target, expected=None, shelf=None, status=200):
+        if expected is None:
+            gate = self.data('/api/state')['gate']
+            expected = gate['edition'] if shelf is None else gate['shelves'][shelf]['edition']
+        body = {'expected': expected, 'target': target}
+        if shelf is not None:
+            body['shelf'] = shelf
+        return self.data('/api/profile/restore', body, status=status)
+
+    def shelf_profile(self, shelf):
+        return self.data(f'/api/shelves/{shelf}/profile')
 
     def page(self, shelf, page, interval=None):
         headers = {'Range': f'bytes={interval}'} if interval is not None else {}
         status, fields, data, time = self.call(f'/api/pages/{shelf}/{page}', headers=headers)
         return {'status': status, 'size': len(data), 'ms': time,
                 'digest': sha256(data).hexdigest(), 'edition': fields.get('X-Edition'),
+                'scope': fields.get('X-Policy-Scope'),
                 'residency': fields.get('X-Residency'), 'request': fields.get('X-Read-Id')}

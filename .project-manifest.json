@@ -303,6 +303,29 @@
         "提交并重新观察额度"
       ],
       "verification": "python3 -m examples.workflows web"
+    },
+    {
+      "id": "shelf-shift",
+      "name": "任一卷局部换档与作用域复原",
+      "entry": "POST /api/profile/publish（含 shelf）+ POST /api/shelves/{shelf}/profile/publish|restore + GET /api/state",
+      "success": "mosaic 单独切到 0ms 后完整读取 p95≤45ms 且摘要一致，ribbon 保持 ≥120ms 冷读；全局新档后旧卷观察的合法复原只推进该卷，陈旧观察 409；旧档在途请求按旧代次交付，新请求按各卷最新有效档交付",
+      "failure": "陈旧期望 409 edition_conflict；未知卷或未知历史 404；局部复原回写全局或覆盖其他卷",
+      "module_ids": [
+        "transport",
+        "control",
+        "admission",
+        "restore",
+        "observations",
+        "desk"
+      ],
+      "steps": [
+        "全局发布 140ms 冷读间隔并关闭驻留，核对两卷均等待",
+        "对 mosaic 做卷级发布到 0ms，核对 state/卷策略/响应头与明文字节",
+        "两卷交错各读两页并采样 p95，核对 mosaic≤45ms、ribbon≥120ms",
+        "另一值班员发布全局新档，再以旧观察复原 mosaic，区分 409 与合法复原并核对作用域隔离",
+        "保留旧档在途请求，完成两次发布两次复原，核对在途旧档交付与新请求各自最新档"
+      ],
+      "verification": "python3 -m examples.workflows shelf-shift"
     }
   ],
   "complexity": {

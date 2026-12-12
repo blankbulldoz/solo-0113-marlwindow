@@ -24,7 +24,10 @@
     </section>
     <section class="panel controls" aria-labelledby="policy-title">
       <div class="panel-title"><div><h2 id="policy-title">还原策略</h2><p id="edition">正在读取生效代次</p></div></div>
-      <form id="publish" class="settings"><label>并发名额<input type="number" name="workers" min="1" max="24" required></label><label>等待名额<input type="number" name="queue" min="0" max="96" required></label><label>等待上限（ms）<input type="number" name="wait_ms" min="0" max="2500" required></label><label>冷读间隔（ms）<input type="number" name="read_gap_ms" min="0" max="300" required></label><label class="full">驻留额度（字节）<input type="number" name="resident_bytes" min="0" max="67108864" required></label><button class="full">发布到当前进程</button></form>
+      <label class="scope-row compact" for="policy-scope">发布/复原作用域
+        <select id="policy-scope" aria-label="策略作用域：全局或单个备份卷"></select>
+      </label>
+      <form id="publish" class="settings"><label>并发名额<input type="number" name="workers" min="1" max="24" required></label><label>等待名额<input type="number" name="queue" min="0" max="96" required></label><label>等待上限（ms）<input type="number" name="wait_ms" min="0" max="2500" required></label><label>冷读间隔（ms）<input type="number" name="read_gap_ms" min="0" max="300" required></label><label class="full">驻留额度（字节）<input type="number" name="resident_bytes" min="0" max="67108864" required></label><button class="full" id="publish-button">发布到当前进程</button></form>
       <form id="restore" class="restore"><label>历史代次 <select id="history" name="target"></select></label><button class="secondary">复原</button></form>
       <output id="policy-result" role="status"></output>
     </section>
