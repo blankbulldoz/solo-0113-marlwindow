@@ -1,0 +1,39 @@
+{
+  "schema": "marlwindow/handoff-audit/v1",
+  "instance": "0181bbbca95b4012be7df7dd7efb7fa4",
+  "approval": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-A-ZHAO",
+    "operator": "duty.zhao",
+    "role": "duty",
+    "tier": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "note": "r010 待核轮：同值第二份批准",
+    "created_at": "2026-12-12T02:15:45.042+00:00",
+    "record_seq": 2,
+    "record_hash": "52795788a60f45b5a2178d8d39c6fc1f455e2bc06f7b1c35e426c0b91beea754"
+  },
+  "publish": null,
+  "attempts": [
+    {
+      "approval_id": "AP-R010-A-ZHAO",
+      "operator": "duty.zhao",
+      "at": "2026-12-12T02:15:45.644+00:00",
+      "error_code": "edition_conflict",
+      "message": "生效代次已改变，请重新读取",
+      "record_seq": 4,
+      "record_hash": "440bd63aa6999ba48c4c5e03f0caa4872a0cabef99028e8bf7dcdce3f0386d31"
+    }
+  ],
+  "closure": null,
+  "chain_head": {
+    "seq": 4,
+    "hash": "440bd63aa6999ba48c4c5e03f0caa4872a0cabef99028e8bf7dcdce3f0386d31"
+  }
+}

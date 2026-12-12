@@ -1,0 +1,62 @@
+[
+  {
+    "reader": 0,
+    "route": "mosaic/0",
+    "status": 200,
+    "size": 32768,
+    "declared_size": 32768,
+    "size_ok": true,
+    "digest_ok": true,
+    "edition": 28,
+    "residency": "hit",
+    "request": "178",
+    "ms": 1.19,
+    "phase": "fresh",
+    "at": "2026-12-12T02:26:46.595+00:00"
+  },
+  {
+    "reader": 1,
+    "route": "mosaic/2",
+    "status": 200,
+    "size": 65536,
+    "declared_size": 65536,
+    "size_ok": true,
+    "digest_ok": true,
+    "edition": 28,
+    "residency": "hit",
+    "request": "177",
+    "ms": 0.82,
+    "phase": "fresh",
+    "at": "2026-12-12T02:26:46.595+00:00"
+  },
+  {
+    "reader": 2,
+    "route": "kiln/0",
+    "status": 200,
+    "size": 1048576,
+    "declared_size": 1048576,
+    "size_ok": true,
+    "digest_ok": true,
+    "edition": 28,
+    "residency": "hit",
+    "request": "180",
+    "ms": 1.7,
+    "phase": "fresh",
+    "at": "2026-12-12T02:26:46.596+00:00"
+  },
+  {
+    "reader": 3,
+    "route": "ribbon/0",
+    "status": 200,
+    "size": 2097152,
+    "declared_size": 2097152,
+    "size_ok": true,
+    "digest_ok": true,
+    "edition": 28,
+    "residency": "hit",
+    "request": "179",
+    "ms": 2.08,
+    "phase": "fresh",
+    "at": "2026-12-12T02:26:46.597+00:00"
+  }
+]

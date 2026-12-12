@@ -1,0 +1,5 @@
+台账 6 条记录，哈希链：完整
+结案单 CL-R010-LIVE-LIN 交叉核对：通过
+档案 dossier-AP-R010-LIVE-LIN.json: 批准 AP-R010-LIVE-LIN / 发布=代次2 / 办结=CL-R010-LIVE-LIN
+档案 dossier-AP-R010-LIVE-ZHAO.json: 批准 AP-R010-LIVE-ZHAO / 发布=无 / 办结=无
+离线证据核对：全部通过

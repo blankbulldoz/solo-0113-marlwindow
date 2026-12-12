@@ -1,0 +1,192 @@
+{
+  "kind": "closed",
+  "approval_queried": "AP-R010-LIVE-LIN",
+  "operator": "duty.lin",
+  "successor": "succ.he",
+  "effective": true,
+  "edition": 2,
+  "effective_at": "2026-12-12T02:26:45.069+00:00",
+  "publish_hash": "1797b31376bb48f1a479f8448b8467f99979a2ed339a55c7848cd3a6bc536edb",
+  "closure_id": "CL-R010-LIVE-LIN",
+  "closed_at": "2026-12-12T02:26:46.602+00:00",
+  "closure_hash": "d5de7203260c24648ff89e0ded3c5298c65af0f388b7fa80698868496971bae8",
+  "closure_cross_check": true,
+  "bundle_check_rc": 0,
+  "zhao_approval": "AP-R010-LIVE-ZHAO",
+  "zhao_effective": false,
+  "closed": true,
+  "roll": {
+    "waited_ms": 410.9,
+    "history_editions": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "original_edition_in_history": false,
+    "original_activation_rolled": true,
+    "companion_verified": 175
+  },
+  "reads_summary": {
+    "companion": {
+      "receipts": 175,
+      "verified": 175,
+      "bad": 0,
+      "errors": 0,
+      "per_reader": [
+        {
+          "reader": 0,
+          "route": "mosaic/0",
+          "reads": 48,
+          "verified_full": 48,
+          "bytes_received": 1572864,
+          "editions_seen": [
+            2,
+            6,
+            15,
+            28
+          ],
+          "first_request": "1",
+          "last_request": "176",
+          "last_ms": 1.21
+        },
+        {
+          "reader": 1,
+          "route": "mosaic/2",
+          "reads": 48,
+          "verified_full": 48,
+          "bytes_received": 3145728,
+          "editions_seen": [
+            2,
+            6,
+            15,
+            28
+          ],
+          "first_request": "2",
+          "last_request": "175",
+          "last_ms": 0.71
+        },
+        {
+          "reader": 2,
+          "route": "kiln/0",
+          "reads": 42,
+          "verified_full": 42,
+          "bytes_received": 44040192,
+          "editions_seen": [
+            2,
+            4,
+            14,
+            15,
+            28
+          ],
+          "first_request": "3",
+          "last_request": "173",
+          "last_ms": 0.93
+        },
+        {
+          "reader": 3,
+          "route": "ribbon/0",
+          "reads": 37,
+          "verified_full": 37,
+          "bytes_received": 77594624,
+          "editions_seen": [
+            2,
+            7,
+            15,
+            28
+          ],
+          "first_request": "4",
+          "last_request": "174",
+          "last_ms": 1.67
+        }
+      ],
+      "failures": []
+    },
+    "fresh": [
+      {
+        "reader": 0,
+        "route": "mosaic/0",
+        "status": 200,
+        "size": 32768,
+        "declared_size": 32768,
+        "size_ok": true,
+        "digest_ok": true,
+        "edition": 28,
+        "residency": "hit",
+        "request": "178",
+        "ms": 1.19,
+        "phase": "fresh",
+        "at": "2026-12-12T02:26:46.595+00:00"
+      },
+      {
+        "reader": 1,
+        "route": "mosaic/2",
+        "status": 200,
+        "size": 65536,
+        "declared_size": 65536,
+        "size_ok": true,
+        "digest_ok": true,
+        "edition": 28,
+        "residency": "hit",
+        "request": "177",
+        "ms": 0.82,
+        "phase": "fresh",
+        "at": "2026-12-12T02:26:46.595+00:00"
+      },
+      {
+        "reader": 2,
+        "route": "kiln/0",
+        "status": 200,
+        "size": 1048576,
+        "declared_size": 1048576,
+        "size_ok": true,
+        "digest_ok": true,
+        "edition": 28,
+        "residency": "hit",
+        "request": "180",
+        "ms": 1.7,
+        "phase": "fresh",
+        "at": "2026-12-12T02:26:46.596+00:00"
+      },
+      {
+        "reader": 3,
+        "route": "ribbon/0",
+        "status": 200,
+        "size": 2097152,
+        "declared_size": 2097152,
+        "size_ok": true,
+        "digest_ok": true,
+        "edition": 28,
+        "residency": "hit",
+        "request": "179",
+        "ms": 2.08,
+        "phase": "fresh",
+        "at": "2026-12-12T02:26:46.597+00:00"
+      }
+    ],
+    "fresh_all_verified": true,
+    "companion_all_verified": true
+  },
+  "final_edition": 28,
+  "chain_records": 6
+}

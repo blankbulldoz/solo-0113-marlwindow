@@ -1,0 +1,159 @@
+{
+  "schema": "marlwindow/handoff-verify/v1",
+  "instance": "36b22883e9504ec2b23f9750a167ba23",
+  "approval": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-C-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "tier": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "note": "r010 办结轮：丢失响应的原批准",
+    "created_at": "2026-12-12T02:15:46.625+00:00",
+    "record_seq": 1,
+    "record_hash": "fc4690664cece8f8089bf1836ecaa686a46c147bdc55fed86213b0a9bcfeffd6"
+  },
+  "query": {
+    "operator": "succ.he",
+    "role": "successor",
+    "is_owner": false
+  },
+  "effective": true,
+  "publish": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-C-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "edition": 2,
+    "profile": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "expected": 1,
+    "effective_at": "2026-12-12T02:15:46.627+00:00",
+    "record_seq": 3,
+    "record_hash": "40316e00ca7660c102403e1f8b2ce7c8e1d3c596577441884653f26538c56a34",
+    "instance": "36b22883e9504ec2b23f9750a167ba23"
+  },
+  "denied_attempts": [],
+  "closure": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "closure_id": "CL-R010-C-LIN",
+    "approval_id": "AP-R010-C-LIN",
+    "operator": "succ.he",
+    "role": "successor",
+    "finding": "历史代次与事件窗口均已滚动；按批准号+duty.lin 身份在哈希台账中证实代次 2 发布与档位摘要，准予办结。",
+    "edition": 2,
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "publish_seq": 3,
+    "publish_hash": "40316e00ca7660c102403e1f8b2ce7c8e1d3c596577441884653f26538c56a34",
+    "closed_at": "2026-12-12T02:15:48.105+00:00",
+    "record_seq": 6,
+    "record_hash": "39f0dada9b99f4c234e12bea73bbf1c0b9e90cfc68cacab257f301ed200436e8",
+    "instance": "36b22883e9504ec2b23f9750a167ba23"
+  },
+  "current": {
+    "edition": 28,
+    "profile": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 25,
+      "resident_bytes": 4194304
+    },
+    "approved_tier_active": false,
+    "published_edition_in_history": false,
+    "generations_since_publish": 26
+  },
+  "same_value_approvals": [
+    {
+      "approval_id": "AP-R010-C-ZHAO",
+      "operator": "duty.zhao",
+      "role": "duty",
+      "created_at": "2026-12-12T02:15:46.626+00:00",
+      "effective": false,
+      "edition": null,
+      "effective_at": null,
+      "record_hash": null,
+      "denied_attempts": [
+        "edition_conflict"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "action": "read_pages",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/pages/{shelf}/{page}",
+      "reason": "任何值班/接班身份都可从 HTTP 入口读取并自行核对整页摘要"
+    },
+    {
+      "action": "query_state",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/state",
+      "reason": "可查当前代次、名额、驻留与进程身份"
+    },
+    {
+      "action": "query_events",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/events?limit=256",
+      "reason": "可查最近 256 条阶段事件"
+    },
+    {
+      "action": "verify_approval",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/audit/verify?approval=<批准号>&operator=<身份>",
+      "reason": "核对为只读操作；本次查询身份会追加一条 verify 台账记录"
+    },
+    {
+      "action": "close_approval",
+      "allowed": false,
+      "method": "POST",
+      "path": "/api/approvals/AP-R010-C-LIN/close",
+      "reason": "该批准已由 succ.he 办结（CL-R010-C-LIN）"
+    },
+    {
+      "action": "publish_against_approval",
+      "allowed": false,
+      "method": "POST",
+      "path": "/api/profile/publish",
+      "reason": "批准已办结，不能再凭这份批准发布；需要调档请走新批准文件"
+    },
+    {
+      "action": "restore_old_edition",
+      "allowed": false,
+      "method": "POST",
+      "path": "/api/profile/restore",
+      "reason": "核对通道不做复原；且原代次已滚出最近 24 代历史窗口，旧操作不能作为复原入口"
+    }
+  ],
+  "guardrails": {
+    "verification_read_only": true,
+    "audit_ledger_bounded": false,
+    "edition_history_window": 24,
+    "event_window": 256
+  },
+  "ledger_head_before_query": {
+    "seq": 7,
+    "hash": "80ab3a0b467e7d2f04dd8d004d4dc110da1c4a71396353c4cff1760e857907ed"
+  },
+  "verification_record": {
+    "seq": 8,
+    "hash": "bd576b219a83a5b619a009c69aba5d08c099826ef47e13889f2486b8e5e53996",
+    "at_iso": "2026-12-12T02:15:48.199+00:00"
+  }
+}

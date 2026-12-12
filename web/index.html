@@ -29,6 +29,16 @@
       <output id="policy-result" role="status"></output>
     </section>
   </div>
+  <section class="panel handoff" aria-labelledby="handoff-title">
+    <div class="panel-title"><div><h2 id="handoff-title">接班核对 · 批准身份</h2><p>按批准文件号与具体操作身份查当时是否生效、生效代次与时间、当前可执行动作；批准/发布/办结走只追加哈希链台账，不随 24 代历史或 256 条事件滚动。</p></div></div>
+    <form id="handoff-form" class="settings handoff-form">
+      <label>批准文件号 <input name="approval" required pattern="[A-Za-z0-9_:.-]{3,64}" value="AP-R010-LIVE-LIN"></label>
+      <label>操作身份 <input name="operator" required pattern="[A-Za-z0-9_@.:-]{1,64}" value="succ.he"></label>
+      <label>查询角色 <select name="role"><option value="duty">值班 duty</option><option value="successor" selected>接班 successor</option></select></label>
+      <button class="full" type="submit">按批准身份核对</button>
+    </form>
+    <div id="handoff-result" class="handoff-result" role="status" aria-live="polite"></div>
+  </section>
   <section class="panel timeline" aria-labelledby="events-title"><div class="panel-title"><div><h2 id="events-title">请求轨迹</h2><p>解包和发送分别记录。发送完成以客户端实际收齐为准。</p></div><span id="sample-time"></span></div><div class="table-scroll"><table><thead><tr><th scope="col">请求</th><th scope="col">卷 / 页</th><th scope="col">代次</th><th scope="col">事件</th><th scope="col">排队</th><th scope="col">冷读</th><th scope="col">解包</th><th scope="col">阶段耗时</th></tr></thead><tbody id="events"></tbody></table></div></section>
 </main>
 </body>

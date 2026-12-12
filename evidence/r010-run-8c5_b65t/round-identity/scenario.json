@@ -1,0 +1,13 @@
+{
+  "kind": "identity",
+  "prefix": "AP-R010-X",
+  "queried_approval": "AP-R010-X-WEI",
+  "other_approval": "AP-R010-X-SHEN",
+  "approved_tier": {
+    "workers": 6,
+    "queue": 64,
+    "wait_ms": 1500,
+    "read_gap_ms": 12,
+    "resident_bytes": 2097152
+  }
+}

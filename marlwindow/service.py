@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from time import monotonic, sleep
 
 from marlwindow.archive import Archive
+from marlwindow.audit import Ledger
 from marlwindow.errors import Problem
 from marlwindow.expand import inflate
 from marlwindow.gate import Gate
@@ -29,13 +30,14 @@ class Reading:
 
 
 class Service:
-    def __init__(self, root):
+    def __init__(self, root, state_dir=None):
         self.archive = Archive(root)
         settings = Settings()
         self.resident = Resident(settings.resident_bytes)
         self.gate = Gate(settings, self.resident)
         self.readlog = ReadLog()
         self.process = Process()
+        self.audit = Ledger(self.process.token, state_dir)
 
     def restore(self, name, number, header):
         request = self.readlog.begin()

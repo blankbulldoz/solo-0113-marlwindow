@@ -2,6 +2,7 @@ import {json} from './api.js';
 import {setupShelves} from './shelves.js';
 import {renderProfile,setupProfile} from './profiles.js';
 import {renderState,renderEvents} from './telemetry.js';
+import {setupHandoff} from './handoff.js';
 const status = document.querySelector('#connection');
 const failure = document.querySelector('#failure');
 let pending;
@@ -20,6 +21,7 @@ function refresh() {
 }
 document.querySelector('#refresh').addEventListener('click',refresh);
 setupProfile(refresh);
+setupHandoff();
 setupShelves().catch(fail);
 refresh();
 setInterval(refresh,1800);

@@ -1,0 +1,11 @@
+{
+  "kind": "pending",
+  "prefix": "AP-R010-A",
+  "approved_tier": {
+    "workers": 6,
+    "queue": 64,
+    "wait_ms": 1500,
+    "read_gap_ms": 12,
+    "resident_bytes": 2097152
+  }
+}

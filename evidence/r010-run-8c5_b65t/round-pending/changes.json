@@ -1,0 +1,289 @@
+[
+  {
+    "index": 0,
+    "edition_after": 3,
+    "tier": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    }
+  },
+  {
+    "index": 1,
+    "edition_after": 4,
+    "tier": {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 5,
+      "resident_bytes": 1048576
+    }
+  },
+  {
+    "index": 2,
+    "edition_after": 5,
+    "tier": {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 10,
+      "resident_bytes": 2097152
+    }
+  },
+  {
+    "index": 3,
+    "edition_after": 6,
+    "tier": {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 15,
+      "resident_bytes": 262144
+    }
+  },
+  {
+    "index": 4,
+    "edition_after": 7,
+    "tier": {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 20,
+      "resident_bytes": 8388608
+    }
+  },
+  {
+    "index": 5,
+    "edition_after": 8,
+    "tier": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    }
+  },
+  {
+    "index": 6,
+    "edition_after": 9,
+    "tier": {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 5,
+      "resident_bytes": 1048576
+    }
+  },
+  {
+    "index": 7,
+    "edition_after": 10,
+    "tier": {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 10,
+      "resident_bytes": 2097152
+    }
+  },
+  {
+    "index": 8,
+    "edition_after": 11,
+    "tier": {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 15,
+      "resident_bytes": 262144
+    }
+  },
+  {
+    "index": 9,
+    "edition_after": 12,
+    "tier": {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 20,
+      "resident_bytes": 8388608
+    }
+  },
+  {
+    "index": 10,
+    "edition_after": 13,
+    "tier": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    }
+  },
+  {
+    "index": 11,
+    "edition_after": 14,
+    "tier": {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 10,
+      "resident_bytes": 1048576
+    }
+  },
+  {
+    "index": 12,
+    "edition_after": 15,
+    "tier": {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 220,
+      "resident_bytes": 0
+    }
+  },
+  {
+    "index": 13,
+    "edition_after": 16,
+    "tier": {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 10,
+      "resident_bytes": 262144
+    },
+    "inflight_protected_read": "48"
+  },
+  {
+    "index": 14,
+    "edition_after": 17,
+    "tier": {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 20,
+      "resident_bytes": 8388608
+    }
+  },
+  {
+    "index": 15,
+    "edition_after": 18,
+    "tier": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    }
+  },
+  {
+    "index": 16,
+    "edition_after": 19,
+    "tier": {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 5,
+      "resident_bytes": 1048576
+    }
+  },
+  {
+    "index": 17,
+    "edition_after": 20,
+    "tier": {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 15,
+      "resident_bytes": 2097152
+    }
+  },
+  {
+    "index": 18,
+    "edition_after": 21,
+    "tier": {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 25,
+      "resident_bytes": 262144
+    }
+  },
+  {
+    "index": 19,
+    "edition_after": 22,
+    "tier": {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 0,
+      "resident_bytes": 8388608
+    }
+  },
+  {
+    "index": 20,
+    "edition_after": 23,
+    "tier": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 10,
+      "resident_bytes": 4194304
+    }
+  },
+  {
+    "index": 21,
+    "edition_after": 24,
+    "tier": {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 20,
+      "resident_bytes": 1048576
+    }
+  },
+  {
+    "index": 22,
+    "edition_after": 25,
+    "tier": {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 30,
+      "resident_bytes": 2097152
+    }
+  },
+  {
+    "index": 23,
+    "edition_after": 26,
+    "tier": {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 0,
+      "resident_bytes": 262144
+    }
+  },
+  {
+    "index": 24,
+    "edition_after": 27,
+    "tier": {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 15,
+      "resident_bytes": 8388608
+    }
+  },
+  {
+    "index": 25,
+    "edition_after": 28,
+    "tier": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 25,
+      "resident_bytes": 4194304
+    }
+  }
+]

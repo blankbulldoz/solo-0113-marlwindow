@@ -1,0 +1,36 @@
+{
+  "lost_response": {
+    "simulated": "client_did_not_receive_response",
+    "sent_at": "2026-12-12T02:26:45.669+00:00",
+    "body_bytes": 193,
+    "hold_seconds": 0.6
+  },
+  "lin_publish": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-LIVE-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "edition": 2,
+    "profile": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "expected": 1,
+    "effective_at": "2026-12-12T02:26:45.069+00:00",
+    "record_seq": 3,
+    "record_hash": "1797b31376bb48f1a479f8448b8467f99979a2ed339a55c7848cd3a6bc536edb",
+    "instance": "0e71623cd0bb4e1cb513cfa9c6d77d08"
+  },
+  "zhao_stale_submit": {
+    "expected": 1,
+    "result": {
+      "error": "edition_conflict",
+      "message": "生效代次已改变，请重新读取"
+    }
+  },
+  "primary_edition": 2
+}

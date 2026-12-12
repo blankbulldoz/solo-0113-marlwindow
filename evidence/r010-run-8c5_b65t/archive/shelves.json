@@ -1,0 +1,270 @@
+{
+  "format": 1,
+  "shelves": {
+    "mosaic": {
+      "extent": 327680,
+      "pages": [
+        {
+          "number": 0,
+          "logical": 0,
+          "size": 32768,
+          "offset": 0,
+          "stored": 389,
+          "encoding": "deflate",
+          "dictionary": "570d97258593f329416436741fefc1e9277f376be1cec41864173d2e2491fc98",
+          "sha256": "6868e72a9d57b6c65c5c152d28363747036a6a2535ae74a483152c26f9b4ac5e"
+        },
+        {
+          "number": 1,
+          "logical": 32768,
+          "size": 49152,
+          "offset": 389,
+          "stored": 510,
+          "encoding": "deflate",
+          "dictionary": "570d97258593f329416436741fefc1e9277f376be1cec41864173d2e2491fc98",
+          "sha256": "ff725b73aba7122e7f5f5b3f2607b20b29fbe034ed955d8c4828bcc84081b11f"
+        },
+        {
+          "number": 2,
+          "logical": 81920,
+          "size": 65536,
+          "offset": 899,
+          "stored": 8982,
+          "encoding": "deflate",
+          "dictionary": "34ede294b5396f51a25f3d5dccd989faeabc2c76c292a506d8826765bbb18576",
+          "sha256": "84c4ebaf3aa407062a35a09c0b75bcc2125f39a49d2275a01ca0156979ff1e1c"
+        },
+        {
+          "number": 4,
+          "logical": 163840,
+          "size": 98304,
+          "offset": 9881,
+          "stored": 1030,
+          "encoding": "deflate",
+          "dictionary": "570d97258593f329416436741fefc1e9277f376be1cec41864173d2e2491fc98",
+          "sha256": "60015f50d0555cea0ee1a5ba496b484139a3fab9f6e543592276fd1b16caf1cf"
+        },
+        {
+          "number": 5,
+          "logical": 262144,
+          "size": 65536,
+          "offset": 10911,
+          "stored": 65536,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "10cb0b1b2d32b9f8220eb0e2c4d330d5c8fedf24dc13221379b4c5021ab8a04b"
+        }
+      ]
+    },
+    "kiln": {
+      "extent": 12582912,
+      "pages": [
+        {
+          "number": 0,
+          "logical": 0,
+          "size": 1048576,
+          "offset": 0,
+          "stored": 1048576,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "19dd05222d2a8f2cc86471576eec6bfbec34f0d5b29191740497b4c05403bd14"
+        },
+        {
+          "number": 1,
+          "logical": 1048576,
+          "size": 1048576,
+          "offset": 1048576,
+          "stored": 1048902,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "b71c41bfff3185b1f5db79077e35e63cc805353d355b554f30dfc4413d3413d2"
+        },
+        {
+          "number": 2,
+          "logical": 2097152,
+          "size": 1048576,
+          "offset": 2097478,
+          "stored": 1048576,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "1e86d24cac53ba85a1c65c0864dcd93dfd7ab4e0d89d39ab1c1eb3e3572e6e6b"
+        },
+        {
+          "number": 3,
+          "logical": 3145728,
+          "size": 1048576,
+          "offset": 3146054,
+          "stored": 1048902,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "14880f5b009c537448362ea34b7261cff396648077d4ef95f30e64b9c6240803"
+        },
+        {
+          "number": 4,
+          "logical": 4194304,
+          "size": 1048576,
+          "offset": 4194956,
+          "stored": 1048576,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "d5531c0a040adcfc84431b95ee0b052840ad6fe4e9494a33dd2090587e2d381c"
+        },
+        {
+          "number": 5,
+          "logical": 5242880,
+          "size": 1048576,
+          "offset": 5243532,
+          "stored": 1048902,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "a0e926f9ab3f7d37d7d3b19f0ca5a63fd6f4c1dd79ee494e23150604a3e56618"
+        },
+        {
+          "number": 6,
+          "logical": 6291456,
+          "size": 1048576,
+          "offset": 6292434,
+          "stored": 1048576,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "ecc7d8308091de2258519ed261acc506bae053b6e9466e2649907178d6937851"
+        },
+        {
+          "number": 7,
+          "logical": 7340032,
+          "size": 1048576,
+          "offset": 7341010,
+          "stored": 1048902,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "dbc32498be83ebf48a801c3b380468572506e40d352ea5bda1b87947794dcfa5"
+        },
+        {
+          "number": 8,
+          "logical": 8388608,
+          "size": 1048576,
+          "offset": 8389912,
+          "stored": 1048576,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "230af1de2fd7702f68941ae2d7572228caa35c7d3c1c108fa578022393294eaf"
+        },
+        {
+          "number": 9,
+          "logical": 9437184,
+          "size": 1048576,
+          "offset": 9438488,
+          "stored": 1048902,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "2cb5f0dc55c6ace234b62a3c21dca62709e1512c0f476cb7aafd3746cfadf45d"
+        },
+        {
+          "number": 10,
+          "logical": 10485760,
+          "size": 1048576,
+          "offset": 10487390,
+          "stored": 1048576,
+          "encoding": "plain",
+          "dictionary": null,
+          "sha256": "0bd9a307ab6309c285d93964cd19c4507e004945ffea12fd48e25c27a1c41302"
+        },
+        {
+          "number": 11,
+          "logical": 11534336,
+          "size": 1048576,
+          "offset": 11535966,
+          "stored": 1048902,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "41128666218b2415ed813c35c63f2517f3c4779b1661b4aee176633444b10cbf"
+        }
+      ]
+    },
+    "ribbon": {
+      "extent": 16777216,
+      "pages": [
+        {
+          "number": 0,
+          "logical": 0,
+          "size": 2097152,
+          "offset": 0,
+          "stored": 21516,
+          "encoding": "deflate",
+          "dictionary": "34ede294b5396f51a25f3d5dccd989faeabc2c76c292a506d8826765bbb18576",
+          "sha256": "7c2a92dbf1799ae69570c61a26114169cfe0845a82b91ed60cb254d5269f204e"
+        },
+        {
+          "number": 1,
+          "logical": 2097152,
+          "size": 2097152,
+          "offset": 21516,
+          "stored": 21516,
+          "encoding": "deflate",
+          "dictionary": "34ede294b5396f51a25f3d5dccd989faeabc2c76c292a506d8826765bbb18576",
+          "sha256": "a03e620c038ae1b64f6d4c868f3300036df213f1304fa95f40837fa5d3d2647f"
+        },
+        {
+          "number": 2,
+          "logical": 4194304,
+          "size": 2097152,
+          "offset": 43032,
+          "stored": 21515,
+          "encoding": "deflate",
+          "dictionary": "34ede294b5396f51a25f3d5dccd989faeabc2c76c292a506d8826765bbb18576",
+          "sha256": "a3172ca98da1f02e59faaf71e677df326edeaceae410e22eb60e23c7fe92f39b"
+        },
+        {
+          "number": 3,
+          "logical": 6291456,
+          "size": 2097152,
+          "offset": 64547,
+          "stored": 21517,
+          "encoding": "deflate",
+          "dictionary": "34ede294b5396f51a25f3d5dccd989faeabc2c76c292a506d8826765bbb18576",
+          "sha256": "3cd6c87c04484a6d2f4c602a4a58ef3d70422883f9612c7e8b023a3726182a54"
+        },
+        {
+          "number": 4,
+          "logical": 8388608,
+          "size": 2097152,
+          "offset": 86064,
+          "stored": 22451,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "f109ad5e4a458a319c5119db2ef044735814c8cfaffef8b7006672e633ca7d33"
+        },
+        {
+          "number": 5,
+          "logical": 10485760,
+          "size": 2097152,
+          "offset": 108515,
+          "stored": 22451,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "582bb6bad2a28b1b9cba315e21d5e1a6adf826aa2db1a00c97ed00a91220c36f"
+        },
+        {
+          "number": 6,
+          "logical": 12582912,
+          "size": 2097152,
+          "offset": 130966,
+          "stored": 22451,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "0d189e76e9672b2a6e71e14dfdf6e387721dc961bb12b21754827c94de745760"
+        },
+        {
+          "number": 7,
+          "logical": 14680064,
+          "size": 2097152,
+          "offset": 153417,
+          "stored": 22451,
+          "encoding": "deflate",
+          "dictionary": null,
+          "sha256": "6ff6d872c1a97e44e417d9c794af65522ea2f28f0a86b683c210df177ac1e94c"
+        }
+      ]
+    }
+  }
+}

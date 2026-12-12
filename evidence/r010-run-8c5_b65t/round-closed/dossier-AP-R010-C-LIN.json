@@ -1,0 +1,63 @@
+{
+  "schema": "marlwindow/handoff-audit/v1",
+  "instance": "36b22883e9504ec2b23f9750a167ba23",
+  "approval": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-C-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "tier": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "note": "r010 办结轮：丢失响应的原批准",
+    "created_at": "2026-12-12T02:15:46.625+00:00",
+    "record_seq": 1,
+    "record_hash": "fc4690664cece8f8089bf1836ecaa686a46c147bdc55fed86213b0a9bcfeffd6"
+  },
+  "publish": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-C-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "edition": 2,
+    "profile": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "expected": 1,
+    "effective_at": "2026-12-12T02:15:46.627+00:00",
+    "record_seq": 3,
+    "record_hash": "40316e00ca7660c102403e1f8b2ce7c8e1d3c596577441884653f26538c56a34",
+    "instance": "36b22883e9504ec2b23f9750a167ba23"
+  },
+  "attempts": [],
+  "closure": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "closure_id": "CL-R010-C-LIN",
+    "approval_id": "AP-R010-C-LIN",
+    "operator": "succ.he",
+    "role": "successor",
+    "finding": "历史代次与事件窗口均已滚动；按批准号+duty.lin 身份在哈希台账中证实代次 2 发布与档位摘要，准予办结。",
+    "edition": 2,
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "publish_seq": 3,
+    "publish_hash": "40316e00ca7660c102403e1f8b2ce7c8e1d3c596577441884653f26538c56a34",
+    "closed_at": "2026-12-12T02:15:48.105+00:00",
+    "record_seq": 6,
+    "record_hash": "39f0dada9b99f4c234e12bea73bbf1c0b9e90cfc68cacab257f301ed200436e8",
+    "instance": "36b22883e9504ec2b23f9750a167ba23"
+  },
+  "chain_head": {
+    "seq": 6,
+    "hash": "39f0dada9b99f4c234e12bea73bbf1c0b9e90cfc68cacab257f301ed200436e8"
+  }
+}

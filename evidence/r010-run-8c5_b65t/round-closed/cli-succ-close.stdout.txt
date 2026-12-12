@@ -1,0 +1,24 @@
+=== 垩窗 · 批准身份核对（r010 交接）===
+批准文件 : AP-R010-C-LIN
+批准身份 : duty.lin（duty）  登记于 2026-12-12T02:15:46.625+00:00
+档位摘要 : b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8
+查询身份 : succ.he（successor）  是批准人本人: 否
+当时是否生效 : 是 —— 发布记录 seq=3 代次 2
+生效时间     : 2026-12-12T02:15:46.627+00:00（实例 36b22883e950…）
+发布记录哈希 : 40316e00ca7660c102403e1f8b2ce7c8e1d3c596577441884653f26538c56a34
+当前代次     : 28；距该发布 26 代；原代次仍在 24 代窗口: 否（已滚动）；批准档位当前仍在生效: 否
+结案单       : CL-R010-C-LIN，succ.he 于 2026-12-12T02:15:48.105+00:00 办结
+结案依据     : 发布 seq=3 hash=40316e00ca7660c1… 代次 2
+核对结论     : 历史代次与事件窗口均已滚动；按批准号+duty.lin 身份在哈希台账中证实代次 2 发布与档位摘要，准予办结。
+同值批准     : AP-R010-C-ZHAO / duty.zhao —— 未生效（拒入 edition_conflict）
+该身份当前可执行:
+  [✓] read_pages                 任何值班/接班身份都可从 HTTP 入口读取并自行核对整页摘要
+  [✓] query_state                可查当前代次、名额、驻留与进程身份
+  [✓] query_events               可查最近 256 条阶段事件
+  [✓] verify_approval            核对为只读操作；本次查询身份会追加一条 verify 台账记录
+  [×] close_approval             该批准已由 succ.he 办结（CL-R010-C-LIN）
+  [×] publish_against_approval   批准已办结，不能再凭这份批准发布；需要调档请走新批准文件
+  [×] restore_old_edition        核对通道不做复原；且原代次已滚出最近 24 代历史窗口，旧操作不能作为复原入口
+哈希链核对   : 完整
+核对记录     : seq=7 hash=80ab3a0b467e7d2f… 已追加台账
+核对结果已写入 /workspace/evidence/r010-run-8c5_b65t/round-closed/cli-succ-close.json

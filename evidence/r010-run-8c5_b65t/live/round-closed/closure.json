@@ -1,0 +1,16 @@
+{
+  "schema": "marlwindow/handoff-audit/v1",
+  "closure_id": "CL-R010-LIVE-LIN",
+  "approval_id": "AP-R010-LIVE-LIN",
+  "operator": "succ.he",
+  "role": "successor",
+  "finding": "历史代次与事件窗口均已滚动；按批准号+duty.lin 身份在哈希台账中证实代次 2 发布与档位摘要，准予办结。",
+  "edition": 2,
+  "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+  "publish_seq": 3,
+  "publish_hash": "1797b31376bb48f1a479f8448b8467f99979a2ed339a55c7848cd3a6bc536edb",
+  "closed_at": "2026-12-12T02:26:46.602+00:00",
+  "record_seq": 6,
+  "record_hash": "d5de7203260c24648ff89e0ded3c5298c65af0f388b7fa80698868496971bae8",
+  "instance": "0e71623cd0bb4e1cb513cfa9c6d77d08"
+}

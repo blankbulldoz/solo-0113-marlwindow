@@ -1,0 +1,144 @@
+{
+  "schema": "marlwindow/handoff-verify/v1",
+  "instance": "8b83590e97f34d83ac794d2779baeca1",
+  "approval": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-X-SHEN",
+    "operator": "duty.shen",
+    "role": "duty",
+    "tier": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "note": "身份对照：只有这份同值批准实际生效",
+    "created_at": "2026-12-12T02:15:48.249+00:00",
+    "record_seq": 2,
+    "record_hash": "174a3ad375ebd262dcc4a7a5e4d06bfbabed3357025013cd9cf600977269a657"
+  },
+  "query": {
+    "operator": "duty.shen",
+    "role": "duty",
+    "is_owner": true
+  },
+  "effective": true,
+  "publish": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-X-SHEN",
+    "operator": "duty.shen",
+    "role": "duty",
+    "edition": 2,
+    "profile": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "expected": 1,
+    "effective_at": "2026-12-12T02:15:48.250+00:00",
+    "record_seq": 3,
+    "record_hash": "6682e1ad53a7cdffafcdbe4253c0cdeda754352bc95a779cf1fc12cc855833d8",
+    "instance": "8b83590e97f34d83ac794d2779baeca1"
+  },
+  "denied_attempts": [],
+  "closure": null,
+  "current": {
+    "edition": 28,
+    "profile": {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 25,
+      "resident_bytes": 4194304
+    },
+    "approved_tier_active": false,
+    "published_edition_in_history": false,
+    "generations_since_publish": 26
+  },
+  "same_value_approvals": [
+    {
+      "approval_id": "AP-R010-X-WEI",
+      "operator": "duty.wei",
+      "role": "duty",
+      "created_at": "2026-12-12T02:15:48.249+00:00",
+      "effective": false,
+      "edition": null,
+      "effective_at": null,
+      "record_hash": null,
+      "denied_attempts": [
+        "edition_conflict"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "action": "read_pages",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/pages/{shelf}/{page}",
+      "reason": "任何值班/接班身份都可从 HTTP 入口读取并自行核对整页摘要"
+    },
+    {
+      "action": "query_state",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/state",
+      "reason": "可查当前代次、名额、驻留与进程身份"
+    },
+    {
+      "action": "query_events",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/events?limit=256",
+      "reason": "可查最近 256 条阶段事件"
+    },
+    {
+      "action": "verify_approval",
+      "allowed": true,
+      "method": "GET",
+      "path": "/api/audit/verify?approval=<批准号>&operator=<身份>",
+      "reason": "核对为只读操作；本次查询身份会追加一条 verify 台账记录"
+    },
+    {
+      "action": "close_approval",
+      "allowed": false,
+      "method": "POST",
+      "path": "/api/approvals/AP-R010-X-SHEN/close",
+      "reason": "当前是值班身份；办结需由接班身份执行"
+    },
+    {
+      "action": "publish_against_approval",
+      "allowed": false,
+      "method": "POST",
+      "path": "/api/profile/publish",
+      "reason": "该批准已用于代次 2 的成功发布（2026-12-12T02:15:48.250+00:00），重复使用会被拒绝；不要凭旧操作直接复原，先核对台账"
+    },
+    {
+      "action": "restore_old_edition",
+      "allowed": false,
+      "method": "POST",
+      "path": "/api/profile/restore",
+      "reason": "核对通道不做复原；且原代次已滚出最近 24 代历史窗口，旧操作不能作为复原入口"
+    }
+  ],
+  "guardrails": {
+    "verification_read_only": true,
+    "audit_ledger_bounded": false,
+    "edition_history_window": 24,
+    "event_window": 256
+  },
+  "ledger_head_before_query": {
+    "seq": 5,
+    "hash": "a341312ca89a3c5e95dd2b84c9cab3a1e2af24a4c65e849ffb241f5800c1deeb"
+  },
+  "verification_record": {
+    "seq": 6,
+    "hash": "a50b93bc3e05de1d6b850bdc435802678deb9d8c94a3d57a0642cd5b2d9a3004",
+    "at_iso": "2026-12-12T02:15:49.125+00:00"
+  }
+}

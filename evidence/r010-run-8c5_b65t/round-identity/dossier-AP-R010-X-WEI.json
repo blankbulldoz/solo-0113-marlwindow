@@ -1,0 +1,39 @@
+{
+  "schema": "marlwindow/handoff-audit/v1",
+  "instance": "8b83590e97f34d83ac794d2779baeca1",
+  "approval": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-X-WEI",
+    "operator": "duty.wei",
+    "role": "duty",
+    "tier": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "note": "身份对照：同值但本人提交陈旧",
+    "created_at": "2026-12-12T02:15:48.249+00:00",
+    "record_seq": 1,
+    "record_hash": "87114360ca4b98af322f061a425085d1321025257a9249ae5841e7950ec0219c"
+  },
+  "publish": null,
+  "attempts": [
+    {
+      "approval_id": "AP-R010-X-WEI",
+      "operator": "duty.wei",
+      "at": "2026-12-12T02:15:48.254+00:00",
+      "error_code": "edition_conflict",
+      "message": "生效代次已改变，请重新读取",
+      "record_seq": 4,
+      "record_hash": "937a8f644f754c0bc5ad25bb157ef08f59d7ff30224e04032b5b23d12354d44c"
+    }
+  ],
+  "closure": null,
+  "chain_head": {
+    "seq": 4,
+    "hash": "937a8f644f754c0bc5ad25bb157ef08f59d7ff30224e04032b5b23d12354d44c"
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "run_id": "r010-run-8c5_b65t",
+  "started_at": "2026-12-12T02:15:44.994+00:00",
+  "python": "3.11.2",
+  "evidence_dir": "/workspace/evidence/r010-run-8c5_b65t",
+  "rounds": [
+    {
+      "kind": "pending",
+      "approval_queried": "AP-R010-A-LIN",
+      "operator": "duty.lin",
+      "effective": true,
+      "edition": 2,
+      "effective_at": "2026-12-12T02:15:45.043+00:00",
+      "record_hash": "824e3951ebf6ae3d8cd0651607443423584b9575223f938771c597c66f4ea097",
+      "zhao_approval": "AP-R010-A-ZHAO",
+      "zhao_effective": false,
+      "closed": false,
+      "roll": {
+        "waited_ms": 409.1,
+        "history_editions": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "original_edition_in_history": false,
+        "original_activation_rolled": true,
+        "companion_verified": 175
+      },
+      "reads_summary": {
+        "companion": {
+          "receipts": 175,
+          "verified": 175,
+          "bad": 0,
+          "errors": 0,
+          "per_reader": [
+            {
+              "reader": 0,
+              "route": "mosaic/0",
+              "reads": 47,
+              "verified_full": 47,
+              "bytes_received": 1540096,
+              "editions_seen": [
+                2,
+                13,
+                15,
+                28
+              ],
+              "first_request": "2",
+              "last_request": "176",
+              "last_ms": 0.59
+            },
+            {
+              "reader": 1,
+              "route": "mosaic/2",
+              "reads": 48,
+              "verified_full": 48,
+              "bytes_received": 3145728,
+              "editions_seen": [
+                2,
+                14,
+                15,
+                28
+              ],
+              "first_request": "1",
+              "last_request": "175",
+              "last_ms": 0.6
+            },
+            {
+              "reader": 2,
+              "route": "kiln/0",
+              "reads": 41,
+              "verified_full": 41,
+              "bytes_received": 42991616,
+              "editions_seen": [
+                2,
+                15,
+                28
+              ],
+              "first_request": "4",
+              "last_request": "173",
+              "last_ms": 1.29
+            },
+            {
+              "reader": 3,
+              "route": "ribbon/0",
+              "reads": 39,
+              "verified_full": 39,
+              "bytes_received": 81788928,
+              "editions_seen": [
+                2,
+                6,
+                15,
+                28
+              ],
+              "first_request": "3",
+              "last_request": "174",
+              "last_ms": 1.56
+            }
+          ],
+          "failures": []
+        },
+        "fresh": [
+          {
+            "reader": 0,
+            "route": "mosaic/0",
+            "status": 200,
+            "size": 32768,
+            "declared_size": 32768,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "177",
+            "ms": 0.88,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:46.523+00:00"
+          },
+          {
+            "reader": 1,
+            "route": "mosaic/2",
+            "status": 200,
+            "size": 65536,
+            "declared_size": 65536,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "179",
+            "ms": 1.12,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:46.524+00:00"
+          },
+          {
+            "reader": 2,
+            "route": "kiln/0",
+            "status": 200,
+            "size": 1048576,
+            "declared_size": 1048576,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "178",
+            "ms": 1.62,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:46.525+00:00"
+          },
+          {
+            "reader": 3,
+            "route": "ribbon/0",
+            "status": 200,
+            "size": 2097152,
+            "declared_size": 2097152,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "180",
+            "ms": 2.15,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:46.526+00:00"
+          }
+        ],
+        "fresh_all_verified": true,
+        "companion_all_verified": true
+      },
+      "final_edition": 28,
+      "chain_records": 6,
+      "instance": "0181bbbca95b4012be7df7dd7efb7fa4"
+    },
+    {
+      "kind": "closed",
+      "approval_queried": "AP-R010-C-LIN",
+      "operator": "duty.lin",
+      "successor": "succ.he",
+      "effective": true,
+      "edition": 2,
+      "effective_at": "2026-12-12T02:15:46.627+00:00",
+      "publish_hash": "40316e00ca7660c102403e1f8b2ce7c8e1d3c596577441884653f26538c56a34",
+      "closure_id": "CL-R010-C-LIN",
+      "closed_at": "2026-12-12T02:15:48.105+00:00",
+      "closure_hash": "39f0dada9b99f4c234e12bea73bbf1c0b9e90cfc68cacab257f301ed200436e8",
+      "closure_cross_check": true,
+      "bundle_check_rc": 0,
+      "zhao_approval": "AP-R010-C-ZHAO",
+      "zhao_effective": false,
+      "closed": true,
+      "roll": {
+        "waited_ms": 409.1,
+        "history_editions": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "original_edition_in_history": false,
+        "original_activation_rolled": true,
+        "companion_verified": 175
+      },
+      "reads_summary": {
+        "companion": {
+          "receipts": 176,
+          "verified": 176,
+          "bad": 0,
+          "errors": 0,
+          "per_reader": [
+            {
+              "reader": 0,
+              "route": "mosaic/0",
+              "reads": 47,
+              "verified_full": 47,
+              "bytes_received": 1540096,
+              "editions_seen": [
+                2,
+                15,
+                28
+              ],
+              "first_request": "1",
+              "last_request": "175",
+              "last_ms": 0.47
+            },
+            {
+              "reader": 1,
+              "route": "mosaic/2",
+              "reads": 49,
+              "verified_full": 49,
+              "bytes_received": 3211264,
+              "editions_seen": [
+                2,
+                15,
+                28
+              ],
+              "first_request": "2",
+              "last_request": "176",
+              "last_ms": 0.87
+            },
+            {
+              "reader": 2,
+              "route": "kiln/0",
+              "reads": 42,
+              "verified_full": 42,
+              "bytes_received": 44040192,
+              "editions_seen": [
+                2,
+                15,
+                28
+              ],
+              "first_request": "3",
+              "last_request": "177",
+              "last_ms": 2.51
+            },
+            {
+              "reader": 3,
+              "route": "ribbon/0",
+              "reads": 38,
+              "verified_full": 38,
+              "bytes_received": 79691776,
+              "editions_seen": [
+                2,
+                15,
+                28
+              ],
+              "first_request": "4",
+              "last_request": "174",
+              "last_ms": 1.3
+            }
+          ],
+          "failures": []
+        },
+        "fresh": [
+          {
+            "reader": 0,
+            "route": "mosaic/0",
+            "status": 200,
+            "size": 32768,
+            "declared_size": 32768,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "178",
+            "ms": 0.97,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:48.098+00:00"
+          },
+          {
+            "reader": 1,
+            "route": "mosaic/2",
+            "status": 200,
+            "size": 65536,
+            "declared_size": 65536,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "179",
+            "ms": 1.05,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:48.098+00:00"
+          },
+          {
+            "reader": 2,
+            "route": "kiln/0",
+            "status": 200,
+            "size": 1048576,
+            "declared_size": 1048576,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "180",
+            "ms": 1.79,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:48.099+00:00"
+          },
+          {
+            "reader": 3,
+            "route": "ribbon/0",
+            "status": 200,
+            "size": 2097152,
+            "declared_size": 2097152,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "181",
+            "ms": 2.77,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:48.101+00:00"
+          }
+        ],
+        "fresh_all_verified": true,
+        "companion_all_verified": true
+      },
+      "final_edition": 28,
+      "chain_records": 6,
+      "instance": "36b22883e9504ec2b23f9750a167ba23"
+    },
+    {
+      "kind": "identity",
+      "approval_queried": "AP-R010-X-WEI",
+      "operator": "duty.wei",
+      "effective": false,
+      "denied": [
+        {
+          "approval_id": "AP-R010-X-WEI",
+          "operator": "duty.wei",
+          "at": "2026-12-12T02:15:48.254+00:00",
+          "error_code": "edition_conflict",
+          "message": "生效代次已改变，请重新读取",
+          "record_seq": 4,
+          "record_hash": "937a8f644f754c0bc5ad25bb157ef08f59d7ff30224e04032b5b23d12354d44c"
+        }
+      ],
+      "same_value_effective": {
+        "approval_id": "AP-R010-X-SHEN",
+        "operator": "duty.shen",
+        "role": "duty",
+        "created_at": "2026-12-12T02:15:48.249+00:00",
+        "effective": true,
+        "edition": 2,
+        "effective_at": "2026-12-12T02:15:48.250+00:00",
+        "record_hash": "6682e1ad53a7cdffafcdbe4253c0cdeda754352bc95a779cf1fc12cc855833d8",
+        "denied_attempts": []
+      },
+      "other_approval": "AP-R010-X-SHEN",
+      "other_operator": "duty.shen",
+      "other_edition": 2,
+      "closed": false,
+      "roll": {
+        "waited_ms": 406.7,
+        "history_editions": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "original_edition_in_history": false,
+        "original_activation_rolled": true,
+        "companion_verified": 173
+      },
+      "reads_summary": {
+        "companion": {
+          "receipts": 173,
+          "verified": 173,
+          "bad": 0,
+          "errors": 0,
+          "per_reader": [
+            {
+              "reader": 0,
+              "route": "mosaic/0",
+              "reads": 46,
+              "verified_full": 46,
+              "bytes_received": 1507328,
+              "editions_seen": [
+                2,
+                6,
+                15,
+                28
+              ],
+              "first_request": "1",
+              "last_request": "174",
+              "last_ms": 0.44
+            },
+            {
+              "reader": 1,
+              "route": "mosaic/2",
+              "reads": 46,
+              "verified_full": 46,
+              "bytes_received": 3014656,
+              "editions_seen": [
+                2,
+                9,
+                15,
+                28
+              ],
+              "first_request": "3",
+              "last_request": "171",
+              "last_ms": 1.0
+            },
+            {
+              "reader": 2,
+              "route": "kiln/0",
+              "reads": 43,
+              "verified_full": 43,
+              "bytes_received": 45088768,
+              "editions_seen": [
+                2,
+                13,
+                15,
+                28
+              ],
+              "first_request": "2",
+              "last_request": "172",
+              "last_ms": 1.28
+            },
+            {
+              "reader": 3,
+              "route": "ribbon/0",
+              "reads": 38,
+              "verified_full": 38,
+              "bytes_received": 79691776,
+              "editions_seen": [
+                2,
+                15,
+                28
+              ],
+              "first_request": "4",
+              "last_request": "173",
+              "last_ms": 1.34
+            }
+          ],
+          "failures": []
+        },
+        "fresh": [
+          {
+            "reader": 0,
+            "route": "mosaic/0",
+            "status": 200,
+            "size": 32768,
+            "declared_size": 32768,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "175",
+            "ms": 1.18,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:49.117+00:00"
+          },
+          {
+            "reader": 1,
+            "route": "mosaic/2",
+            "status": 200,
+            "size": 65536,
+            "declared_size": 65536,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "176",
+            "ms": 1.25,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:49.117+00:00"
+          },
+          {
+            "reader": 2,
+            "route": "kiln/0",
+            "status": 200,
+            "size": 1048576,
+            "declared_size": 1048576,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "177",
+            "ms": 2.11,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:49.119+00:00"
+          },
+          {
+            "reader": 3,
+            "route": "ribbon/0",
+            "status": 200,
+            "size": 2097152,
+            "declared_size": 2097152,
+            "size_ok": true,
+            "digest_ok": true,
+            "edition": 28,
+            "residency": "hit",
+            "request": "178",
+            "ms": 2.13,
+            "phase": "fresh",
+            "at": "2026-12-12T02:15:49.119+00:00"
+          }
+        ],
+        "fresh_all_verified": true,
+        "companion_all_verified": true
+      },
+      "final_edition": 28,
+      "chain_records": 6,
+      "instance": "8b83590e97f34d83ac794d2779baeca1"
+    }
+  ],
+  "finished_at": "2026-12-12T02:15:49.219+00:00",
+  "totals": {
+    "rounds": 3,
+    "rolling_changes_across_rounds": 78,
+    "companion_verified_reads": 524,
+    "fresh_verified_reads": 12
+  }
+}

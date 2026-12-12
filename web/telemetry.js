@@ -1,5 +1,5 @@
 import {cell} from './api.js';
-const labels = {hit:'驻留命中', expanded:'完成解包', sent:'写入连接', send_aborted:'发送中断', publish:'发布策略', restore:'复原策略', unverified_page:'核验未通过', absent_page:'页缺失', invalid_range:'范围无效', queue_full:'还原名额已满', queue_expired:'等待超时', unknown_shelf:'卷未登记', media_unavailable:'介质暂不可读', internal_error:'内部错误'};
+const labels = {hit:'驻留命中', expanded:'完成解包', sent:'写入连接', send_aborted:'发送中断', publish:'发布策略', restore:'复原策略', closed:'接班办结', unverified_page:'核验未通过', absent_page:'页缺失', invalid_range:'范围无效', queue_full:'还原名额已满', queue_expired:'等待超时', unknown_shelf:'卷未登记', media_unavailable:'介质暂不可读', internal_error:'内部错误'};
 function text(id, value) {document.querySelector(`#${id}`).textContent = value;}
 
 export function renderState(state) {

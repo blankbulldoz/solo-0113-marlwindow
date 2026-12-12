@@ -1,0 +1,89 @@
+{
+  "only_effective": {
+    "approval_id": "AP-R010-X-SHEN",
+    "operator": "duty.shen",
+    "edition": 2,
+    "response_edition": {
+      "edition": 2,
+      "profile": {
+        "workers": 6,
+        "queue": 64,
+        "wait_ms": 1500,
+        "read_gap_ms": 12,
+        "resident_bytes": 2097152
+      },
+      "history": [
+        {
+          "edition": 1,
+          "profile": {
+            "workers": 4,
+            "queue": 32,
+            "wait_ms": 1000,
+            "read_gap_ms": 0,
+            "resident_bytes": 4194304
+          }
+        },
+        {
+          "edition": 2,
+          "profile": {
+            "workers": 6,
+            "queue": 64,
+            "wait_ms": 1500,
+            "read_gap_ms": 12,
+            "resident_bytes": 2097152
+          }
+        }
+      ],
+      "active": 0,
+      "waiting": 0,
+      "approval": {
+        "schema": "marlwindow/handoff-audit/v1",
+        "approval_id": "AP-R010-X-SHEN",
+        "operator": "duty.shen",
+        "role": "duty",
+        "tier": {
+          "workers": 6,
+          "queue": 64,
+          "wait_ms": 1500,
+          "read_gap_ms": 12,
+          "resident_bytes": 2097152
+        },
+        "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+        "note": "身份对照：只有这份同值批准实际生效",
+        "created_at": "2026-12-12T02:15:48.249+00:00",
+        "record_seq": 2,
+        "record_hash": "174a3ad375ebd262dcc4a7a5e4d06bfbabed3357025013cd9cf600977269a657"
+      },
+      "audit_publish": {
+        "schema": "marlwindow/handoff-audit/v1",
+        "approval_id": "AP-R010-X-SHEN",
+        "operator": "duty.shen",
+        "role": "duty",
+        "edition": 2,
+        "profile": {
+          "workers": 6,
+          "queue": 64,
+          "wait_ms": 1500,
+          "read_gap_ms": 12,
+          "resident_bytes": 2097152
+        },
+        "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+        "expected": 1,
+        "effective_at": "2026-12-12T02:15:48.250+00:00",
+        "record_seq": 3,
+        "record_hash": "6682e1ad53a7cdffafcdbe4253c0cdeda754352bc95a779cf1fc12cc855833d8",
+        "instance": "8b83590e97f34d83ac794d2779baeca1"
+      }
+    }
+  },
+  "queried_stale_submit": {
+    "approval_id": "AP-R010-X-WEI",
+    "operator": "duty.wei",
+    "expected": 1,
+    "result": {
+      "error": "edition_conflict",
+      "message": "生效代次已改变，请重新读取"
+    }
+  },
+  "primary_edition": 2
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "marlwindow/handoff-audit/v1",
+  "instance": "0181bbbca95b4012be7df7dd7efb7fa4",
+  "approval": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-A-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "tier": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "note": "r010 待核轮：与 duty.zhao 同值批准",
+    "created_at": "2026-12-12T02:15:45.042+00:00",
+    "record_seq": 1,
+    "record_hash": "f2f233f694444185d873cbe773a88e73da8a4ba8ab7ae5532ee4630638e1465d"
+  },
+  "publish": {
+    "schema": "marlwindow/handoff-audit/v1",
+    "approval_id": "AP-R010-A-LIN",
+    "operator": "duty.lin",
+    "role": "duty",
+    "edition": 2,
+    "profile": {
+      "workers": 6,
+      "queue": 64,
+      "wait_ms": 1500,
+      "read_gap_ms": 12,
+      "resident_bytes": 2097152
+    },
+    "tier_sha256": "b789052ecff2b985c1c84424c4020c741a1b0709700e46e4326ec871331629b8",
+    "expected": 1,
+    "effective_at": "2026-12-12T02:15:45.043+00:00",
+    "record_seq": 3,
+    "record_hash": "824e3951ebf6ae3d8cd0651607443423584b9575223f938771c597c66f4ea097",
+    "instance": "0181bbbca95b4012be7df7dd7efb7fa4"
+  },
+  "attempts": [],
+  "closure": null,
+  "chain_head": {
+    "seq": 4,
+    "hash": "440bd63aa6999ba48c4c5e03f0caa4872a0cabef99028e8bf7dcdce3f0386d31"
+  }
+}

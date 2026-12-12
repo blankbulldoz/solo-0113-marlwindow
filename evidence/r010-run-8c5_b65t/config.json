@@ -1,0 +1,225 @@
+{
+  "run_id": "r010-run-8c5_b65t",
+  "started_at": "2026-12-12T02:15:44.994+00:00",
+  "archive": "deterministic marlwindow demo package (mosaic/kiln/ribbon)",
+  "default_settings": {
+    "workers": 4,
+    "queue": 32,
+    "wait_ms": 1000,
+    "read_gap_ms": 0,
+    "resident_bytes": 4194304
+  },
+  "approved_tier": {
+    "workers": 6,
+    "queue": 64,
+    "wait_ms": 1500,
+    "read_gap_ms": 12,
+    "resident_bytes": 2097152
+  },
+  "n_rolling_changes": 26,
+  "rolling_tiers": [
+    {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    },
+    {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 5,
+      "resident_bytes": 1048576
+    },
+    {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 10,
+      "resident_bytes": 2097152
+    },
+    {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 15,
+      "resident_bytes": 262144
+    },
+    {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 20,
+      "resident_bytes": 8388608
+    },
+    {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    },
+    {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 5,
+      "resident_bytes": 1048576
+    },
+    {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 10,
+      "resident_bytes": 2097152
+    },
+    {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 15,
+      "resident_bytes": 262144
+    },
+    {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 20,
+      "resident_bytes": 8388608
+    },
+    {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    },
+    {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 10,
+      "resident_bytes": 1048576
+    },
+    {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 220,
+      "resident_bytes": 0
+    },
+    {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 10,
+      "resident_bytes": 262144
+    },
+    {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 20,
+      "resident_bytes": 8388608
+    },
+    {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 0,
+      "resident_bytes": 4194304
+    },
+    {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 5,
+      "resident_bytes": 1048576
+    },
+    {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 15,
+      "resident_bytes": 2097152
+    },
+    {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 25,
+      "resident_bytes": 262144
+    },
+    {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 0,
+      "resident_bytes": 8388608
+    },
+    {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 10,
+      "resident_bytes": 4194304
+    },
+    {
+      "workers": 8,
+      "queue": 48,
+      "wait_ms": 1750,
+      "read_gap_ms": 20,
+      "resident_bytes": 1048576
+    },
+    {
+      "workers": 10,
+      "queue": 64,
+      "wait_ms": 2500,
+      "read_gap_ms": 30,
+      "resident_bytes": 2097152
+    },
+    {
+      "workers": 12,
+      "queue": 80,
+      "wait_ms": 1500,
+      "read_gap_ms": 0,
+      "resident_bytes": 262144
+    },
+    {
+      "workers": 16,
+      "queue": 96,
+      "wait_ms": 2000,
+      "read_gap_ms": 15,
+      "resident_bytes": 8388608
+    },
+    {
+      "workers": 6,
+      "queue": 32,
+      "wait_ms": 1000,
+      "read_gap_ms": 25,
+      "resident_bytes": 4194304
+    }
+  ],
+  "reader_routes": [
+    [
+      "mosaic",
+      0
+    ],
+    [
+      "mosaic",
+      2
+    ],
+    [
+      "kiln",
+      0
+    ],
+    [
+      "ribbon",
+      0
+    ]
+  ],
+  "readers": 4,
+  "no_restart_per_round": true,
+  "rerun_command": "bash scripts/r010-verify.sh"
+}

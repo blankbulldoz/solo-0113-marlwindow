@@ -1,0 +1,2 @@
+cd /workspace && bash scripts/r010-verify.sh
+# 或：cd /workspace && python3 -m examples.handoff_audit all
