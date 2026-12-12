@@ -27,7 +27,10 @@ def serve_route(handler):
             return
         if len(parts) == 5 and parts[1:3] == ['api', 'pages']:
             page = integer(parts[4], 0, 999999999)
-            send_page(handler, service.restore(parts[3], page, handler.headers.get('Range')))
+            declared = handler.headers.get('X-Deadline-Ms')
+            deadline_ms = integer(declared, 1, 60000) if declared is not None else None
+            reading = service.restore(parts[3], page, handler.headers.get('Range'), deadline_ms)
+            send_page(handler, reading)
             return
         result = asset(root)
         if result:

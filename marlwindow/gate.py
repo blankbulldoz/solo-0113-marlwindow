@@ -4,7 +4,7 @@ from threading import Condition
 from time import monotonic
 
 from marlwindow.editions import Editions
-from marlwindow.errors import Problem
+from marlwindow.errors import Problem, undelivered
 
 
 class Gate:
@@ -15,8 +15,10 @@ class Gate:
         self._waiting = deque()
         self._active = 0
 
-    def _enter(self):
+    def _enter(self, deadline):
         with self._cv:
+            if deadline is not None and monotonic() >= deadline:
+                raise undelivered()
             edition, profile = self._editions.active()
             if not self._waiting and self._active < profile.workers:
                 self._active += 1
@@ -25,12 +27,17 @@ class Gate:
                 raise Problem(503, 'queue_full', '没有可用的还原名额')
             marker = object()
             self._waiting.append(marker)
-            expires = monotonic() + profile.wait_ms / 1000
+            wait_expires = monotonic() + profile.wait_ms / 1000
             try:
                 while True:
-                    remaining = expires - monotonic()
+                    now = monotonic()
+                    if deadline is not None and now >= deadline:
+                        raise undelivered()
+                    remaining = wait_expires - now
                     if remaining <= 0:
                         raise Problem(503, 'queue_expired', '等待还原名额超时')
+                    if deadline is not None:
+                        remaining = min(remaining, deadline - now)
                     edition, profile = self._editions.active()
                     if self._waiting[0] is marker and self._active < profile.workers:
                         self._active += 1
@@ -41,8 +48,8 @@ class Gate:
                 self._cv.notify_all()
 
     @contextmanager
-    def admit(self):
-        edition, profile = self._enter()
+    def admit(self, deadline=None):
+        edition, profile = self._enter(deadline)
         try:
             yield edition, profile
         finally:

@@ -47,9 +47,25 @@ class Client:
         return self.data('/api/profile/publish', {'expected': gate['edition'],
                                                   'profile': {**gate['profile'], **updates}})
 
-    def page(self, shelf, page, interval=None):
-        headers = {'Range': f'bytes={interval}'} if interval is not None else {}
-        status, fields, data, time = self.call(f'/api/pages/{shelf}/{page}', headers=headers)
-        return {'status': status, 'size': len(data), 'ms': time,
-                'digest': sha256(data).hexdigest(), 'edition': fields.get('X-Edition'),
-                'residency': fields.get('X-Residency'), 'request': fields.get('X-Read-Id')}
+    def page(self, shelf, page, interval=None, deadline_ms=None):
+        headers = {}
+        if interval is not None:
+            headers['Range'] = f'bytes={interval}'
+        if deadline_ms is not None:
+            headers['X-Deadline-Ms'] = str(deadline_ms)
+        before = monotonic()
+        try:
+            status, fields, data, time = self.call(f'/api/pages/{shelf}/{page}', headers=headers)
+        except (http.client.HTTPException, ConnectionError, TimeoutError) as exc:
+            return {'status': 0, 'size': 0, 'ms': round((monotonic() - before) * 1000, 2),
+                    'digest': None, 'edition': None, 'residency': None, 'request': None,
+                    'error': f'undelivered:{type(exc).__name__}'}
+        result = {'status': status, 'size': len(data), 'ms': time,
+                  'digest': sha256(data).hexdigest(), 'edition': fields.get('X-Edition'),
+                  'residency': fields.get('X-Residency'), 'request': fields.get('X-Read-Id')}
+        if status >= 400:
+            try:
+                result['error'] = json.loads(data).get('error')
+            except ValueError:
+                result['error'] = None
+        return result

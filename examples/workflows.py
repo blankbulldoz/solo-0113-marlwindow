@@ -9,7 +9,7 @@ import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from time import monotonic
+from time import monotonic, sleep
 
 from examples.client import Client
 from examples.traffic import summary
@@ -96,6 +96,103 @@ def queue(client):
     return {'completed_ms': a['ms'], 'expired_ms': b['ms'], 'immediate_ms': excess['ms'], 'totals': totals}
 
 
+def deadline(client):
+    declared = {page['number']: page['sha256'] for page in client.data('/api/shelves/kiln')['pages']}
+    client.profile(workers=1, queue=8, wait_ms=800, read_gap_ms=180, resident_bytes=0)
+
+    def pair(second_ms):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first = pool.submit(client.page, 'kiln', 0)
+            client.observe(lambda state: state['gate']['active'] == 1)
+            second = pool.submit(client.page, 'kiln', 1, None, second_ms)
+            return first.result(), second.result()
+
+    def prepares(outcome):
+        return [row for row in client.data('/api/events?limit=80')['events']
+                if row['stage'] == 'prepare' and row['outcome'] == outcome]
+
+    first, second = pair(100)
+    assert first['status'] == 200 and first['digest'] == declared[0]
+    assert second['status'] == 503 and second['error'] == 'deadline_exceeded' and second['ms'] <= 130
+    queued = prepares('deadline_exceeded')[-1]
+    assert queued['queue_ms'] is None and queued['deadline_ms'] == 100
+
+    first, second = pair(240)
+    assert first['status'] == 200 and first['digest'] == declared[0]
+    assert second['status'] == 503 and second['error'] == 'deadline_exceeded'
+    crossed = prepares('deadline_exceeded')[-1]
+    assert crossed['deadline_ms'] == 240
+    assert 150 <= crossed['queue_ms'] < 235 <= crossed['elapsed_ms']
+
+    first, second = pair(400)
+    assert first['status'] == 200 and first['digest'] == declared[0]
+    assert second['status'] == 200 and second['digest'] == declared[1] and second['ms'] < 400
+    long_ms = second['ms']
+
+    raw = socket.socket()
+    raw.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 8192)
+    raw.settimeout(5)
+    raw.connect((client.host, client.port))
+    try:
+        raw.sendall(b'GET /api/pages/kiln/2 HTTP/1.0\r\nHost: localhost\r\nX-Deadline-Ms: 450\r\n\r\n')
+        head = b''
+        while b'\r\n\r\n' not in head:
+            chunk = raw.recv(4096)
+            if not chunk:
+                break
+            head += chunk
+        head, _, body = head.partition(b'\r\n\r\n')
+        assert b' 200 ' in head.split(b'\r\n', 1)[0]
+        read_id = next(line.split(b':', 1)[1].strip() for line in head.split(b'\r\n')
+                       if line.lower().startswith(b'x-read-id'))
+        sleep(0.6)
+        received = len(body)
+        try:
+            while True:
+                chunk = raw.recv(65536)
+                if not chunk:
+                    break
+                received += len(chunk)
+        except (TimeoutError, ConnectionError):
+            pass
+    finally:
+        raw.close()
+    assert received < 1024 * 1024
+    sends = [row for row in client.data('/api/events?limit=80')['events']
+             if row['stage'] == 'send' and str(row['request']) == read_id.decode()]
+    assert sends and sends[-1]['outcome'] == 'deadline_exceeded' and sends[-1]['bytes'] is None
+    totals = client.data('/api/state')['totals']
+    return {'short_ms': queued['elapsed_ms'], 'crossed_queue_ms': crossed['queue_ms'],
+            'crossed_elapsed_ms': crossed['elapsed_ms'], 'long_ms': long_ms,
+            'slow_received_bytes': received, 'slow_send': sends[-1]['outcome'],
+            'deadline_exceeded': totals.get('deadline_exceeded', 0)}
+
+
+def deadline_live(client):
+    declared = {page['number']: page['sha256'] for page in client.data('/api/shelves/kiln')['pages']}
+    before = client.data('/api/state')['process']
+    old = client.profile(workers=1, queue=8, wait_ms=800, read_gap_ms=180, resident_bytes=0)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(client.page, 'kiln', 0)
+        client.observe(lambda state: state['gate']['active'] == 1)
+        second = pool.submit(client.page, 'kiln', 1, None, 100)
+        client.observe(lambda state: state['gate']['waiting'] == 1)
+        new = client.profile(read_gap_ms=120)
+        a, b = first.result(), second.result()
+    c = client.page('kiln', 2, None, 1500)
+    d = client.page('kiln', 3)
+    after = client.data('/api/state')['process']
+    assert a['status'] == 200 and a['digest'] == declared[0]
+    assert a['edition'] == str(old['edition']) and a['ms'] > 150
+    assert b['status'] == 503 and b['error'] == 'deadline_exceeded' and b['ms'] <= 130
+    assert new['edition'] == old['edition'] + 1
+    assert c['status'] == 200 and c['digest'] == declared[2] and c['edition'] == str(new['edition'])
+    assert d['status'] == 200 and d['digest'] == declared[3] and d['ms'] < 150
+    assert before['instance'] == after['instance'] and before['pid'] == after['pid']
+    return {'original_ms': a['ms'], 'short_ms': b['ms'], 'long_ms': c['ms'], 'plain_ms': d['ms'],
+            'editions': [old['edition'], new['edition']], 'pid': after['pid']}
+
+
 def publish_live(client):
     old = client.profile(workers=1, read_gap_ms=180, resident_bytes=0)
     before = client.data('/api/state')['process']
@@ -180,7 +277,8 @@ def web(client):
 
 
 WORKFLOWS = {'catalog': catalog, 'checked-page': checked_page, 'range': range_read, 'residency': residency,
-             'queue': queue, 'publish-live': publish_live, 'restore-live': restore_live,
+             'queue': queue, 'deadline': deadline, 'deadline-live': deadline_live,
+             'publish-live': publish_live, 'restore-live': restore_live,
              'observations': observations, 'damaged-media': media, 'disconnect': disconnect, 'web': web}
 
 
