@@ -28,3 +28,11 @@ def payload(handler):
     if not isinstance(body, dict):
         raise Problem(400, 'invalid_json', 'JSON 正文应为对象')
     return body
+
+
+def payload_optional(handler):
+    """换源入口允许空正文（路径可由查询参数或字段别名给出）。"""
+    length = handler.headers.get('Content-Length')
+    if length is None or length == '0':
+        return {}
+    return payload(handler)

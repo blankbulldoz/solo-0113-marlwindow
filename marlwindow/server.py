@@ -18,7 +18,10 @@ class Handler(BaseHTTPRequestHandler):
             serve_route(self)
         except Problem as exc:
             try:
-                json_response(self, {'error': exc.code, 'message': str(exc)}, exc.status)
+                body = {'error': exc.code, 'message': str(exc)}
+                if exc.details:
+                    body['details'] = exc.details
+                json_response(self, body, exc.status)
             except (ConnectionError, TimeoutError):
                 self.close_connection = True
         except OSError as exc:

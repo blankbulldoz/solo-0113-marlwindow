@@ -30,6 +30,15 @@ class Resident:
             self._budget = budget
             self._trim()
 
+    def evict_shelf(self, name):
+        """换源后淘汰该卷的已展开字节；在途读取持有的 memoryview 不受影响。"""
+        with self._lock:
+            keys = [key for key in self._pages if key[0] == name]
+            for key in keys:
+                data = self._pages.pop(key)
+                self._bytes -= len(data)
+            return len(keys)
+
     def _trim(self):
         while self._bytes > self._budget:
             _, data = self._pages.popitem(last=False)

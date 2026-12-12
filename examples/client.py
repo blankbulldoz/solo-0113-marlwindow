@@ -52,4 +52,6 @@ class Client:
         status, fields, data, time = self.call(f'/api/pages/{shelf}/{page}', headers=headers)
         return {'status': status, 'size': len(data), 'ms': time,
                 'digest': sha256(data).hexdigest(), 'edition': fields.get('X-Edition'),
-                'residency': fields.get('X-Residency'), 'request': fields.get('X-Read-Id')}
+                'residency': fields.get('X-Residency'), 'request': fields.get('X-Read-Id'),
+                'source_id': fields.get('X-Source-Id'),
+                'source_generation': fields.get('X-Source-Generation')}

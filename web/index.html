@@ -29,6 +29,16 @@
       <output id="policy-result" role="status"></output>
     </section>
   </div>
+  <section class="panel source-panel" aria-labelledby="source-title">
+    <div class="panel-title"><div><h2 id="source-title">在线换源</h2><p id="source-hint">只为指定卷接续备用介质：候选须清单与字典归属完全一致，并逐页通过明文摘要核验；拒绝上线时当前来源继续有效，其他卷不受影响。</p></div></div>
+    <div id="source-current" class="source-current" aria-live="polite"></div>
+    <form id="source-form" class="source-form">
+      <label>备份卷 <select id="source-shelf" name="shelf"></select></label>
+      <label class="source-path">备用介质目录（服务进程可见的绝对路径）<input name="path" required placeholder="/opt/restore-spare"></label>
+      <button type="submit">核验并换源</button>
+      <output id="source-result" role="status">换源成功后此处给出新来源路径、清单与压缩片摘要。</output>
+    </form>
+  </section>
   <section class="panel timeline" aria-labelledby="events-title"><div class="panel-title"><div><h2 id="events-title">请求轨迹</h2><p>解包和发送分别记录。发送完成以客户端实际收齐为准。</p></div><span id="sample-time"></span></div><div class="table-scroll"><table><thead><tr><th scope="col">请求</th><th scope="col">卷 / 页</th><th scope="col">代次</th><th scope="col">事件</th><th scope="col">排队</th><th scope="col">冷读</th><th scope="col">解包</th><th scope="col">阶段耗时</th></tr></thead><tbody id="events"></tbody></table></div></section>
 </main>
 </body>
